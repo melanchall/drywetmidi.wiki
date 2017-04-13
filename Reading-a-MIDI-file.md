@@ -1,5 +1,3 @@
-# Reading a MIDI file
-
 ```MidiFile``` class contains two static methods to read a MIDI file:
 
 1. ```Load``` reads a file specified by its full path;
