@@ -9,9 +9,11 @@
 public static MidiFile Load(string filePath, ReadingSettings settings = null)
 ```
 
-*filePath*
+*filePath*  
+[System.String](https://msdn.microsoft.com/library/system.string(v=vs.110).aspx)  
 
-*settings*
+*settings*  
+Melanchall.DryMidi.ReadingSettings
 
 ## MidiFile.Read
 
