@@ -3,6 +3,8 @@
 1. ```Load``` reads a file specified by its full path;
 1. ```Read``` reads a file from stream.
 
+---------------
+
 ## MidiFile.Load
 
 Loads a MIDI file specified by its full path.
@@ -37,6 +39,8 @@ NoHeaderChunkException | There is no header chunk in a file.
 InvalidChunkSizeException | Actual header or track chunk's size differs from the one declared in its header and that should be treated as error according to the *settings*.
 UnknownChunkIdException | Chunk to be read has unknown ID and that should be treated as error accordng to the *settings*.
 UnexpectedTrackChunksCountException | Actual track chunks count differs from the expected one and that should be treated as error according to the specified *settings*.
+
+---------------
 
 ## MidiFile.Read
 
