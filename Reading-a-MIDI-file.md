@@ -16,7 +16,7 @@ public static MidiFile Load(string filePath, ReadingSettings settings = null)
 Name | Type | Description
 ---- | ---- | -----------
 filePath | [string](https://msdn.microsoft.com/library/system.string(v=vs.110).aspx) | Path to the file to load.
-settings | Melanchall.DryMidi.ReadingSettings | Settings according to which the file must be loaded.
+settings | ReadingSettings | Settings according to which the file must be loaded.
 
 ### Return value
 
@@ -33,10 +33,10 @@ Type | Description
 [IOException](https://msdn.microsoft.com/library/system.io.ioexception(v=vs.110).aspx) | An I/O error occurred while loading the file.
 [NotSupportedException](https://msdn.microsoft.com/library/system.notsupportedexception(v=vs.110).aspx) | *filePath* is in an invalid format.
 [UnauthorizedAccessException](https://msdn.microsoft.com/library/system.unauthorizedaccessexception(v=vs.110).aspx) | This operation is not supported on the current platform. *-or-* *filePath* specified a directory. *-or-* The caller does not have the required permission.
-Melanchall.DryMidi.NoHeaderChunkException | There is no header chunk in a file.
-Melanchall.DryMidi.InvalidChunkSizeException | Actual header or track chunk's size differs from the one declared in its header and that should be treated as error according to the *settings*.
-Melanchall.DryMidi.UnknownChunkIdException | Chunk to be read has unknown ID and that should be treated as error accordng to the *settings*.
-Melanchall.DryMidi.UnexpectedTrackChunksCountException | Actual track chunks count differs from the expected one and that should be treated as error according to the specified *settings*.
+NoHeaderChunkException | There is no header chunk in a file.
+InvalidChunkSizeException | Actual header or track chunk's size differs from the one declared in its header and that should be treated as error according to the *settings*.
+UnknownChunkIdException | Chunk to be read has unknown ID and that should be treated as error accordng to the *settings*.
+UnexpectedTrackChunksCountException | Actual track chunks count differs from the expected one and that should be treated as error according to the specified *settings*.
 
 ## MidiFile.Read
 
