@@ -19,7 +19,7 @@ An instance of the ```MidiFile``` class representing a MIDI file.
 
 Type | Description
 ---- | -----------
-[ArgumentException](https://msdn.microsoft.com/library/system.argumentexception(v=vs.110).aspx) | *filePath* is a zero-length string, contains only white space, or contains one or more invalid characters as defined by System.IO.Path.InvalidPathChars.
+[ArgumentException](https://msdn.microsoft.com/library/system.argumentexception(v=vs.110).aspx) | *filePath* is a zero-length string, contains only white space, or contains one or more invalid characters as defined by [System.IO.Path.InvalidPathChars](https://msdn.microsoft.com/library/system.io.path.invalidpathchars(v=vs.110).aspx).
 [ArgumentNullException](https://msdn.microsoft.com/library/system.argumentnullexception(v=vs.110).aspx) | *filePath* is null.
 [PathTooLongException](https://msdn.microsoft.com/library/system.io.pathtoolongexception(v=vs.110).aspx) | The specified path, file name, or both exceed the system-defined maximum length. For example, on Windows-based platforms, paths must be less than 248 characters, and file names must be less than 260 characters.
 [DirectoryNotFoundException](https://msdn.microsoft.com/library/system.io.directorynotfoundexception(v=vs.110).aspx) | The specified path is invalid, (for example, it is on an unmapped drive).
@@ -33,7 +33,7 @@ UnexpectedTrackChunksCountException | Actual track chunks count differs from the
 
 ---------------
 
-Once you loaded the file you can manage its content via ```Chunks``` property. It may contain instances of following types:
+Once you've loaded the file you can manage its content via ```Chunks``` property. It may contain instances of following types:
 * ```TrackChunk```;
 * ```UnknownChunk```;
 * any of the types passed to ```CustomChunksTypes``` property of the ```ReadingSettings``` was used to load the file.
