@@ -1,7 +1,8 @@
 To load a MIDI file you have to use ```Load``` static method of the ```MidiFile``` class.
 
 ```csharp
-public static MidiFile Load(string filePath, ReadingSettings settings = null)
+public static MidiFile Load(string filePath,
+                            ReadingSettings settings = null)
 ```
 
 ### Parameters
