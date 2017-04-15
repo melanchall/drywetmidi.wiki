@@ -1,13 +1,4 @@
-```MidiFile``` class contains two static methods to read a MIDI file:
-
-1. ```Load``` reads a file specified by its full path;
-1. ```Read``` reads a file from stream.
-
----------------
-
-## MidiFile.Load
-
-Loads a MIDI file specified by its full path.
+To load a MIDI file you have to use ```Load``` static method of the ```MidiFile``` class.
 
 ```csharp
 public static MidiFile Load(string filePath, ReadingSettings settings = null)
@@ -22,7 +13,7 @@ settings | ReadingSettings | Settings according to which the file must be loaded
 
 ### Return value
 
-An instance of the MidiFile representing a MIDI file.
+An instance of the ```MidiFile``` class representing a MIDI file.
 
 ### Exceptions
 
@@ -42,12 +33,7 @@ UnexpectedTrackChunksCountException | Actual track chunks count differs from the
 
 ---------------
 
-## MidiFile.Read
-
-```csharp
-public static MidiFile Read(Stream stream, ReadingSettings settings = null)
-```
-
-*stream*
-
-*settings*
+Once you loaded the file you can manage its content via ```Chunks``` property. It may contain instances of following types:
+* ```TrackChunk```;
+* ```UnknownChunk```;
+* any of the types passed to ```CustomChunksTypes``` property of the ```ReadingSettings``` was used to load the file.
