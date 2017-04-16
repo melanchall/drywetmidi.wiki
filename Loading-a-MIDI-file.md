@@ -10,7 +10,7 @@ public static MidiFile Load(string filePath,
 Name | Type | Description
 ---- | ---- | -----------
 filePath | [string](https://msdn.microsoft.com/library/system.string(v=vs.110).aspx) | Path to the file to load.
-settings | ReadingSettings | Settings according to which the file must be loaded.
+settings | [ReadingSettings](https://github.com/melanchall/drymidi/wiki/Reading-settings) | Settings according to which the file must be loaded. You can pass ```null``` to this parameter to use default readings settings.
 
 ### Return value
 
