@@ -13,7 +13,7 @@ Abort | Abort reading and throw an ```UnexpectedTrackChunksCountException```.
 
 ### ExtraTrackChunkPolicy
 
-Gets or sets reaction of the reading engine on new track chunk if already read track chunks count is greater or equals the one declared in the file's header chunk. The defailt is ```ExtraTrackChunkPolicy.Read```.
+Gets or sets reaction of the reading engine on new track chunk if already read track chunks count is greater or equals the one declared in the file's header chunk. The default is ```ExtraTrackChunkPolicy.Read```.
 
 The type of this property is ```ExtraTrackChunkPolicy``` enum. Values are listed in the table below.
 
