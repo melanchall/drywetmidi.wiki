@@ -84,8 +84,12 @@ Gets or sets collection of custom chunks types. These types must be derived from
 
 The type of this property is ```IEnumerable<Type>```.
 
+Read the [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunks) page to learn more about custom chunks support.
+
 ### CustomMetaMessagesTypes
 
 Gets or sets collection of custom meta messages types. These types must be derived from the ```MetaMessage``` class and have parameterless constructor. No exception will be thrown while reading a MIDI file if some types don't meet these requirements.
 
 The type of this property is ```MessageTypesCollection```.
+
+Read the [Custom meta messages](https://github.com/melanchall/drymidi/wiki/Custom-meta-messages) page to learn more about custom meta messages support.
