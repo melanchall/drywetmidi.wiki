@@ -38,4 +38,4 @@ UnknownFileFormatException | The header chunk contains unknown file format and `
 Once you've loaded the file you can manage its content via ```Chunks``` property. It may contain instances of following types:
 * ```TrackChunk```;
 * ```UnknownChunk```;
-* any of the types passed to ```CustomChunksTypes``` property of the ```ReadingSettings``` was used to load the file.
+* any of the types passed to ```CustomChunksTypes``` property of the ```ReadingSettings``` was used to load the file (read the [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunks) page to learn more about custom chunks support).
