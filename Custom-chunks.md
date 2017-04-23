@@ -4,7 +4,7 @@ ignored if encountered by a program written before the chunk type is introduced 
 
 DryMIDI allows you to implement custom chunks and write them to a MIDI file and then read them from the file. You don't need to read and write chunk's ID and length, you need take care about chunk's content only.
 
-For example, we want to design a chunk that will contain information about changes in a MIDI file. A change is described by date and comment. Let's create the class to store single change.
+For example, we want to design a chunk that will contain information about changes in a MIDI file. A change is described by date (day, month, year) and comment. Let's create the class to store single change.
 
 ```csharp
 public sealed class Change
@@ -78,19 +78,103 @@ Let's implement the ```ReadContent``` method:
 ```csharp
 protected override void ReadContent(MidiReader reader, ReadingSettings settings, uint size)
 {
+    // Read changes count
+
     var changesCount = reader.ReadVlqNumber();
 
     for (int i = 0; i < changesCount; i++)
     {
+        // Read date
+
         var day = reader.ReadByte();
         var month = reader.ReadByte();
         var year = reader.ReadWord(); // two byte unsigned integer
+
+        // Read comment
 
         var commentLength = reader.ReadVlqNumber();
         var commentBytes = reader.ReadBytes(commentLength);
         var comment = Encoding.Unicode.GetString(commentBytes);
 
+        // Add read change to changes list
+
         AddChange(new DateTime(year, month, day), comment);
     }
 }
+```
+
+It is highly recommended that count of the bytes were read by this method will be equal to the value passed to *size* parameter.
+
+To be able to write the chunk we need to implement ```WriteContent``` method:
+
+```csharp
+protected override void WriteContent(MidiWriter writer, WritingSettings settings)
+{
+    // Write changes count
+
+    writer.WriteVlqNumber(_changes.Count);
+
+    foreach (var change in _changes)
+    {
+        // Write date
+
+        var date = change.Date;
+        writer.WriteByte((byte)date.Day);
+        writer.WriteByte((byte)date.Month);
+        writer.WriteWord((ushort)date.Year);
+
+        // Write comment
+
+        var comment = change.Comment;
+        if (string.IsNullOrEmpty(comment))
+            writer.WriteVlqNumber(0);
+
+        var commentBytes = Encoding.Unicode.GetBytes(comment.ToCharArray());
+        writer.WriteVlqNumber(commentBytes.Length);
+        writer.WriteBytes(commentBytes);
+    }
+}
+```
+
+Every chunk starts with ID and its size. DryMIDI calls ```GetContentSize``` method of the ```Chunk``` to write its return value as chunk's size. You must calculate real size of the chunk's content in order to programs which will be read a MIDI file with your custom chunk will be able to skip it by advancing position of the reader on this size. Let's implement ```GetContentSize```:
+
+```csharp
+protected override uint GetContentSize(WritingSettings settings)
+{
+    return (uint)(_changes.Count.GetVlqLength() +
+                  _changes.Select(c =>
+                                  {
+                                      var commentLength = Encoding.Unicode.GetByteCount(c.Comment.ToCharArray());
+                                      return 4 // 1 for day, 1 for month, 2 for year
+                                             + commentLength.GetVlqLength() + commentLength;
+                                  })
+                          .DefaultIfEmpty()
+                          .Sum());
+}
+```
+
+That's all! Custom chunk is completely implemented. See code sample below to know how to read and write it:
+
+```csharp
+
+// Create a history chunk and populate it by some changes
+
+var historyChunk = new HistoryChunk();
+historyChunk.AddChange(new DateTime(2017, 3, 23), "Start the history!");
+historyChunk.AddChange(new DateTime(2156, 11, 3), "Comment from the future.");
+historyChunk.AddChange(new DateTime(9999, 2, 12), null);
+
+// Add the chunk to an existing MIDI file
+
+var file = MidiFile.Load("My Great Song.mid");
+file.Chunks.Add(historyChunk);
+file.Save("My Great Song.mid", true);
+
+// Read the file with our chunk
+
+var fileWithHistory = MidiFile.Load("My Great Song.mid",
+                                    new ReadingSettings
+                                    {
+                                        CustomChunksTypes = new[] { typeof(HistoryChunk) }
+                                    });
 ```
