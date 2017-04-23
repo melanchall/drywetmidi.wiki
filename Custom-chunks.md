@@ -63,7 +63,7 @@ public sealed class HistoryChunk : Chunk
 }
 ```
 
-Before we will start to implement three methods mentioned above we need to determine the format in which changes have to be read and be written. Chunk's content will be started with a count of changes represented by variable-length quantity (VLQ) number. The count followed by changes. Each change is represented by:
+Before we will start to implement three methods mentioned above we need to determine the format in which changes have to be read and be written. Chunk's content will be started with a count of changes represented by [variable-length quantity](https://en.wikipedia.org/wiki/Variable-length_quantity) (VLQ) number. The count followed by changes. Each change is represented by:
 
 * one byte for day;
 * one byte for month;
