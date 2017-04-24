@@ -1,7 +1,7 @@
-To load a MIDI file you have to use ```Load``` static method of the ```MidiFile``` class.
+To read a MIDI file you have to use ```Read``` static method of the ```MidiFile``` class.
 
 ```csharp
-public static MidiFile Load(string filePath,
+public static MidiFile Read(string filePath,
                             ReadingSettings settings = null)
 ```
 
@@ -9,8 +9,8 @@ public static MidiFile Load(string filePath,
 
 Name | Type | Description
 ---- | ---- | -----------
-filePath | [string](https://msdn.microsoft.com/library/system.string(v=vs.110).aspx) | Path to the file to load.
-settings | [ReadingSettings](https://github.com/melanchall/drymidi/wiki/Reading-settings) | Settings according to which the file must be loaded. You can pass ```null``` to this parameter to use default readings settings.
+filePath | [string](https://msdn.microsoft.com/library/system.string(v=vs.110).aspx) | Path to the file to read.
+settings | [ReadingSettings](https://github.com/melanchall/drymidi/wiki/Reading-settings) | Settings according to which the file must be read. You can pass ```null``` to this parameter to use default readings settings.
 
 ### Return value
 
@@ -24,7 +24,7 @@ Type | Description
 [ArgumentNullException](https://msdn.microsoft.com/library/system.argumentnullexception(v=vs.110).aspx) | *filePath* is null.
 [PathTooLongException](https://msdn.microsoft.com/library/system.io.pathtoolongexception(v=vs.110).aspx) | The specified path, file name, or both exceed the system-defined maximum length. For example, on Windows-based platforms, paths must be less than 248 characters, and file names must be less than 260 characters.
 [DirectoryNotFoundException](https://msdn.microsoft.com/library/system.io.directorynotfoundexception(v=vs.110).aspx) | The specified path is invalid, (for example, it is on an unmapped drive).
-[IOException](https://msdn.microsoft.com/library/system.io.ioexception(v=vs.110).aspx) | An I/O error occurred while loading the file.
+[IOException](https://msdn.microsoft.com/library/system.io.ioexception(v=vs.110).aspx) | An I/O error occurred while reading the file.
 [NotSupportedException](https://msdn.microsoft.com/library/system.notsupportedexception(v=vs.110).aspx) | *filePath* is in an invalid format.
 [UnauthorizedAccessException](https://msdn.microsoft.com/library/system.unauthorizedaccessexception(v=vs.110).aspx) | This operation is not supported on the current platform. *-or-* *filePath* specified a directory. *-or-* The caller does not have the required permission.
 NoHeaderChunkException | There is no header chunk in a file.
@@ -35,7 +35,7 @@ UnknownFileFormatException | The header chunk contains unknown file format and `
 
 ---------------
 
-Once you've loaded the file you can manage its content via ```Chunks``` property. It may contain instances of following types:
+Once you've read the file you can manage its content via ```Chunks``` property. It may contain instances of following types:
 * ```TrackChunk```;
 * ```UnknownChunk```;
-* any of the types passed to ```CustomChunksTypes``` property of the ```ReadingSettings``` was used to load the file (read the [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunks) page to learn more about custom chunks support).
+* any of the types passed to ```CustomChunksTypes``` property of the ```ReadingSettings``` was used to read the file (read the [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunks) page to learn more about custom chunks support).
