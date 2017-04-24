@@ -82,7 +82,7 @@ Abort | Abort reading and throw an ```UnknownFileFormatException```.
 
 Gets or sets collection of custom chunks types. These types must be derived from the ```Chunk``` class and have parameterless constructor. No exception will be thrown if some types don't meet these requirements.
 
-The type of this property is ```IEnumerable<Type>```.
+The type of this property is ```ChunkTypesCollection```.
 
 Read the [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunks) page to learn more about custom chunks support.
 
