@@ -1,5 +1,5 @@
 ### Reading
-* [Loading a MIDI file](https://github.com/melanchall/drymidi/wiki/Loading-a-MIDI-file)
+* [Reading a MIDI file](https://github.com/melanchall/drymidi/wiki/Reading-a-MIDI-file)
 * [Reading settings](https://github.com/melanchall/drymidi/wiki/Reading-settings)
 -----------
 ### Writing
