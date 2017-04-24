@@ -27,7 +27,7 @@ Now we are going to implement a custom chunk. Custom chunk class must be derived
 * ```WriteContent```;
 * ```GetContentSize```.
 
-Also constructor of the class must call constructor of the base class (```Chunk```) passing chunk's ID to it. ID is a 4-character string. ID of our chunk will be *Hstr*. The class will look like this:
+Also the class must have parameterless constructor which calls constructor of the base class (```Chunk```) passing chunk's ID to it. ID is a 4-character string which is *Hstr* for our chunk. The class will look like this:
 
 ```csharp
 public sealed class HistoryChunk : Chunk
@@ -166,15 +166,18 @@ historyChunk.AddChange(new DateTime(9999, 2, 12), null);
 
 // Add the chunk to an existing MIDI file
 
-var file = MidiFile.Load("My Great Song.mid");
+var file = MidiFile.Read("My Great Song.mid");
 file.Chunks.Add(historyChunk);
-file.Save("My Great Song.mid", true);
+file.Write("My Great Song.mid", true);
 
 // Read the file with our chunk
 
-var fileWithHistory = MidiFile.Load("My Great Song.mid",
+var fileWithHistory = MidiFile.Read("My Great Song.mid",
                                     new ReadingSettings
                                     {
-                                        CustomChunksTypes = new[] { typeof(HistoryChunk) }
+                                        CustomChunksTypes = new ChunkTypesCollection
+                                        {
+                                            { typeof(HistoryChunk), "Hstr" }
+                                        }
                                     });
 ```
