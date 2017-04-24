@@ -7,7 +7,7 @@ Visit pages below to learn how to use the library.
 * [Reading settings](https://github.com/melanchall/drymidi/wiki/Reading-settings)
 -----------
 ### Writing
-* [Saving a MIDI file](https://github.com/melanchall/drymidi/wiki/Saving-a-MIDI-file)
+* [Writing a MIDI file](https://github.com/melanchall/drymidi/wiki/Writing-a-MIDI-file)
 -----------
 ### Custom data structures
 * [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunks)
