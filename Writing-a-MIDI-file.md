@@ -14,7 +14,7 @@ Name | Type | Description
 filePath | [string](https://msdn.microsoft.com/library/system.string(v=vs.110).aspx) | Full path of the file to write to.
 overwriteFile | [bool](https://msdn.microsoft.com/library/system.boolean.aspx) | If true and file specified by *filePath* already exists it will be overwritten; if false and the file exists exception will be thrown.
 format | MidiFileFormat | MIDI file format to write in.
-settings | WritingSettings | Settings according to which the file must be written.
+settings | [WritingSettings](https://github.com/melanchall/drymidi/wiki/Writing-settings) | Settings according to which the file must be written.
 
 ### Exceptions
 
