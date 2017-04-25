@@ -1,8 +1,6 @@
 MIDI files are made up of *chunks*. Each chunk has a 4-character ID and a 32-bit length, which is the
 number of bytes in the chunk. This structure allows future or custom chunk types to be designed which may be easily be
-ignored if encountered by a program written before the chunk type is introduced or if the program doesn't know about the type.
-
-DryMIDI allows you to implement custom chunks and write them to a MIDI file and then read them from the file. You don't need to read and write chunk's ID and length, you need take care about chunk's content only.
+ignored if encountered by a program written before the chunk type is introduced or if the program doesn't know about the type. DryMIDI allows you to implement custom chunks which can be written to a MIDI file and be read from it.
 
 For example, we want to design a chunk that will contain information about changes in a MIDI file. A change is described by date (day, month, year) and comment. Let's create the class to store single change.
 
