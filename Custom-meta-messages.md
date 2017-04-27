@@ -98,7 +98,7 @@ protected override int GetContentDataSize()
 
 Value returned by this method will be written to the message as its content size.
 
-All messages implement ```ICloneable``` interface so we need to write some code to support it:
+All messages implement [ICloneable](https://msdn.microsoft.com/library/system.icloneable(v=vs.110).aspx) interface so we need to write some code to support it:
 
 ```csharp
 protected override Message CloneMessage()
