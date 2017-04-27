@@ -110,6 +110,14 @@ protected override Message CloneMessage()
 Custom meta message is completely implemented. In order to read and write it we must assign status byte to the message. You have to pick value from the [0x5F; 0x7E] range which will be the status byte of your message type. See code sample below to know how to read and write custom meta message:
 
 ```csharp
+// Define collection of custom meta message types along with
+// corresponding status bytes
+
+var customMetaMessageTypes = new MessageTypesCollection
+                             {
+                                 { typeof(ImageMessage), 0x5F }
+                             };
+
 // Write an image to an existing file.
 
 var file = MidiFile.Read("My Great Song.mid");
@@ -125,10 +133,7 @@ file.Write("My Great Song.mid",
            MidiFileFormat.MultiTrack,
            new WritingSettings
            {
-               CustomMetaMessageTypes = new MessageTypesCollection
-                                        {
-                                            { typeof(ImageMessage), 0x5F }
-                                        }
+               CustomMetaMessageTypes = customMetaMessageTypes
            });
 
 // Read a MIDI file with ImageMessage inside.
@@ -139,9 +144,6 @@ file.Write("My Great Song.mid",
 var updatedFile = MidiFile.Read("My Great Song.mid",
                                 new ReadingSettings
                                 {
-                                    CustomMetaMessageTypes = new MessageTypesCollection
-                                                             {
-                                                                 { typeof(ImageMessage), 0x5F }
-                                                             }
+                                    CustomMetaMessageTypes = customMetaMessageTypes
                                 });
 ```
