@@ -1,4 +1,4 @@
-You can adjust process of reading a MIDI file with help of the ```ReadingSettings``` class. Create an instance of it, set some properties and pass the instance to the ```Load``` method of the ```MidiFile```. Members of the ```ReadingSettings``` are described below.
+You can adjust process of reading a MIDI file with help of the ```ReadingSettings``` class. Create an instance of it, set some properties and pass the instance to the ```Read``` method of the ```MidiFile```. Members of the ```ReadingSettings``` are described below.
 
 ### UnexpectedTrackChunksCountPolicy
 
