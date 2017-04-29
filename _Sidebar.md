@@ -8,4 +8,4 @@
 -----------
 ### Custom data structures
 * [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunks)
-* [Custom meta messages](https://github.com/melanchall/drymidi/wiki/Custom-meta-messages)
+* [Custom meta events](https://github.com/melanchall/drymidi/wiki/Custom-meta-events)
