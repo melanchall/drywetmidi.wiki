@@ -12,4 +12,4 @@ Visit pages below to learn how to use the library.
 -----------
 ### Custom data structures
 * [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunks)
-* [Custom meta messages](https://github.com/melanchall/drymidi/wiki/Custom-meta-messages)
+* [Custom meta events](https://github.com/melanchall/drymidi/wiki/Custom-meta-events)
