@@ -36,25 +36,25 @@ Abort | Abort reading and throw an ```UnknownChunkIdException```.
 
 ### MissedEndOfTrackPolicy
 
-Gets or sets reaction of the reading engine on missed *End Of Track* message. The default is ```MissedEndOfTrackPolicy.Ignore```. If ```MissedEndOfTrackPolicy.Abort``` is used an instance of the ```MissedEndOfTrackMessageException``` will be thrown if track chunk doesn't end with *End Of Track* message. Although this message is not optional and therefore missing of it must be treated as error, you can try to read a track chunk relying on the chunk's size only.
+Gets or sets reaction of the reading engine on missed *End Of Track* event. The default is ```MissedEndOfTrackPolicy.Ignore```. If ```MissedEndOfTrackPolicy.Abort``` is used an instance of the ```MissedEndOfTrackEventException``` will be thrown if track chunk doesn't end with *End Of Track* event. Although this event is not optional and therefore missing of it must be treated as error, you can try to read a track chunk relying on the chunk's size only.
 
 The type of this property is ```MissedEndOfTrackPolicy``` enum. Values are listed in the table below.
 
 Value | Description
 ----- | -----------
-Ignore | Ignore missing of the *End Of Track* message and try to read a track chunk relying on the chunk's size.
-Abort | Abort reading and throw an ```MissedEndOfTrackMessageException```.
+Ignore | Ignore missing of the *End Of Track* event and try to read a track chunk relying on the chunk's size.
+Abort | Abort reading and throw an ```MissedEndOfTrackEventException```.
 
 ### SilentNoteOnPolicy
 
-Gets or sets reaction of the reading engine on *Note On* messages with velocity 0. The default is ```SilentNoteOnPolicy.NoteOff```. Although it is recommended to treat silent *Note On* message as *Note Off* you can turn this behavior off to get original message stored in the file.
+Gets or sets reaction of the reading engine on *Note On* events with velocity 0. The default is ```SilentNoteOnPolicy.NoteOff```. Although it is recommended to treat silent *Note On* event as *Note Off* you can turn this behavior off to get original event stored in the file.
 
 The type of this property is ```SilentNoteOnPolicy``` enum. Values are listed in the table below.
 
 Value | Description
 ----- | -----------
-NoteOff | Read the *Note On* message with zero velocity as ```NoteOffMessage```.
-NoteOn | Read the *Note On* message as ```NoteOnMessage```.
+NoteOff | Read the *Note On* event with zero velocity as ```NoteOffMessage```.
+NoteOn | Read the *Note On* event as ```NoteOnMessage```.
 
 ### InvalidChunkSizePolicy
 
@@ -86,10 +86,10 @@ The type of this property is ```ChunkTypesCollection```.
 
 Read the [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunks) page to learn more about custom chunks support.
 
-### CustomMetaMessagesTypes
+### CustomMetaEventTypes
 
-Gets or sets collection of custom meta messages types. These types must be derived from the ```MetaMessage``` class and have parameterless constructor. No exception will be thrown while reading a MIDI file if some types don't meet these requirements.
+Gets or sets collection of custom meta events types. These types must be derived from the ```MetaEvent``` class and have parameterless constructor. No exception will be thrown while reading a MIDI file if some types don't meet these requirements.
 
-The type of this property is ```MessageTypesCollection```.
+The type of this property is ```EventTypesCollection```.
 
-Read the [Custom meta messages](https://github.com/melanchall/drymidi/wiki/Custom-meta-messages) page to learn more about custom meta messages support.
+Read the [Custom meta events](https://github.com/melanchall/drymidi/wiki/Custom-meta-events) page to learn more about custom meta events support.
