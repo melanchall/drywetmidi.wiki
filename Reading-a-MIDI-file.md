@@ -1,8 +1,7 @@
 To read a MIDI file you have to use ```Read``` static method of the ```MidiFile``` class.
 
 ```csharp
-public static MidiFile Read(string filePath,
-                            ReadingSettings settings = null)
+public static MidiFile Read(string filePath, ReadingSettings settings = null)
 ```
 
 ### Parameters
