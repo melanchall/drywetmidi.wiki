@@ -19,16 +19,16 @@ public sealed class Change
 }
 ```
 
-Now we are going to implement a custom chunk. Custom chunk class must be derived from the ```Chunk``` and must implement three abstract protected methods:
+Now we are going to implement a custom chunk. Custom chunk class must be derived from the ```MidiChunk``` and must implement three abstract protected methods:
 
 * ```ReadContent```;
 * ```WriteContent```;
 * ```GetContentSize```.
 
-Also the class must have parameterless constructor which calls constructor of the base class (```Chunk```) passing chunk's ID to it. ID is a 4-character string which is *Hstr* for our chunk. The class will look like this:
+Also the class must have parameterless constructor which calls constructor of the base class (```MidiChunk```) passing chunk's ID to it. ID is a 4-character string which is *Hstr* for our chunk. The class will look like this:
 
 ```csharp
-public sealed class HistoryChunk : Chunk
+public sealed class HistoryChunk : MidiChunk
 {
     private const string Id = "Hstr";
 
