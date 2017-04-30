@@ -1,4 +1,4 @@
-Meta events specify non-MIDI information useful to this format or to sequencers. As with chunks, future or custom meta events may be designed. Format of meta events allows to programs which don't know about these new events to skip them. DryMIDI allows you to implement custom meta events which can be written to a MIDI file track chunk and be read from it.
+Meta events specify non-MIDI information useful to this format or to sequencers. As with chunks, future or custom meta events may be designed. Format of meta events allows to programs which don't know about these new events to skip them. DryWetMIDI allows you to implement custom meta events which can be written to a MIDI file track chunk and be read from it.
 
 For example we want to create an event which will hold an image. Custom meta event must be derived from the ```MetaEvent``` and must implement four abstract protected methods:
 
