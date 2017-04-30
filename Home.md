@@ -1,4 +1,4 @@
-Visit pages below to learn how to use the library.
+Visit pages below to learn how to use the DryWetMIDI.
 
 ------------------
 
