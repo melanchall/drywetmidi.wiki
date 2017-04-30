@@ -80,7 +80,7 @@ Abort | Abort reading and throw an ```UnknownFileFormatException```.
 
 ### CustomChunksTypes
 
-Gets or sets collection of custom chunks types. These types must be derived from the ```Chunk``` class and have parameterless constructor. No exception will be thrown if some types don't meet these requirements.
+Gets or sets collection of custom chunks types. These types must be derived from the ```MidiChunk``` class and have parameterless constructor. No exception will be thrown if some types don't meet these requirements.
 
 The type of this property is ```ChunkTypesCollection```.
 
