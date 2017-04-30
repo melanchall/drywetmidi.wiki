@@ -1,6 +1,6 @@
 MIDI files are made up of *chunks*. Each chunk has a 4-character ID and a 32-bit length, which is the
 number of bytes in the chunk. This structure allows future or custom chunk types to be designed which may be easily be
-ignored if encountered by a program written before the chunk type is introduced or if the program doesn't know about the type. DryMIDI allows you to implement custom chunks which can be written to a MIDI file and be read from it.
+ignored if encountered by a program written before the chunk type is introduced or if the program doesn't know about the type. DryWetMIDI allows you to implement custom chunks which can be written to a MIDI file and be read from it.
 
 For example, we want to design a chunk that will contain information about changes in a MIDI file. A change is described by date (day, month, year) and comment. Let's create the class to store single change.
 
@@ -134,7 +134,7 @@ protected override void WriteContent(MidiWriter writer, WritingSettings settings
 }
 ```
 
-Every chunk starts with ID and its size. DryMIDI calls ```GetContentSize``` method of the ```Chunk``` to write its return value as chunk's size. You must calculate real size of the chunk's content in order to programs which will be read a MIDI file with your custom chunk will be able to skip it by advancing position of the reader on this size. Let's implement ```GetContentSize```:
+Every chunk starts with ID and its size. DryWetMIDI calls ```GetContentSize``` method of the ```Chunk``` to write its return value as chunk's size. You must calculate real size of the chunk's content in order to programs which will be read a MIDI file with your custom chunk will be able to skip it by advancing position of the reader on this size. Let's implement ```GetContentSize```:
 
 ```csharp
 protected override uint GetContentSize(WritingSettings settings)
