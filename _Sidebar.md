@@ -6,6 +6,14 @@
 * [Writing a MIDI file](https://github.com/melanchall/drymidi/wiki/Writing-a-MIDI-file)
 * [Writing settings](https://github.com/melanchall/drymidi/wiki/Writing-settings)
 -----------
+### File structure
+* MidiFile
+* Chunks
+* Events
+    * Channel
+    * Meta
+    * System exclusive
+-----------
 ### Custom data structures
 * [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunks)
 * [Custom meta events](https://github.com/melanchall/drymidi/wiki/Custom-meta-events)
