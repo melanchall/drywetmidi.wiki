@@ -7,12 +7,9 @@
 * [Writing settings](https://github.com/melanchall/drymidi/wiki/Writing-settings)
 -----------
 ### File structure
-* MidiFile
+* [MidiFile](https://github.com/melanchall/drywetmidi/wiki/MidiFile)
 * Chunks
 * Events
-    * Channel
-    * Meta
-    * System exclusive
 -----------
 ### Custom data structures
 * [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunks)
