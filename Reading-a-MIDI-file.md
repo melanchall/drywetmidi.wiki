@@ -31,6 +31,8 @@ InvalidChunkSizeException | Actual header or track chunk's size differs from the
 UnknownChunkIdException | Chunk to be read has unknown ID and that should be treated as error accordng to the *settings*.
 UnexpectedTrackChunksCountException | Actual track chunks count differs from the expected one and that should be treated as error according to the specified *settings*.
 UnknownFileFormatException | The header chunk contains unknown file format and ```UnknownFileFormatPolicy``` property of the *settings* set to ```UnknownFileFormatPolicy.Abort```.
+InvalidChannelEventParameterValueException | Value of a channel event's parameter just read is invalid.
+UnknownChannelEventException | Reader has encountered an unknown channel event.
 
 ---------------
 
