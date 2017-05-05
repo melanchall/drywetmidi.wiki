@@ -78,6 +78,17 @@ Value | Description
 Ignore | Ignore unknown file format and try to read chunks.
 Abort | Abort reading and throw an ```UnknownFileFormatException```.
 
+### InvalidChannelEventParameterValuePolicy
+
+Gets or sets reaction of the reading engine on invalid value of a channel event's parameter value. Valid values are 0-127 so, for example, 128 is the invalid one and will be processed according with this policy. The default is ```InvalidChannelEventParameterValuePolicy.Abort```. If ```InvalidChannelEventParameterValuePolicy.Abort``` is used an instance of the ```InvalidChannelEventParameterValueException``` will be thrown if event's parameter value just read is invalid.
+
+The type of this property is ```InvalidChannelEventParameterValuePolicy``` enum. Values are listed in the table below.
+
+Value | Description
+----- | -----------
+Abort | Abort reading and throw an ```InvalidChannelEventParameterValueException```.
+ReadValid | Read byte and take its lower seven bits as the final value.
+
 ### CustomChunksTypes
 
 Gets or sets collection of custom chunks types. These types must be derived from the ```MidiChunk``` class and have parameterless constructor. No exception will be thrown if some types don't meet these requirements.
