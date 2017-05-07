@@ -33,6 +33,7 @@ UnexpectedTrackChunksCountException | Actual track chunks count differs from the
 UnknownFileFormatException | The header chunk contains unknown file format and ```UnknownFileFormatPolicy``` property of the *settings* set to ```UnknownFileFormatPolicy.Abort```.
 InvalidChannelEventParameterValueException | Value of a channel event's parameter just read is invalid.
 UnknownChannelEventException | Reader has encountered an unknown channel event.
+NotEnoughBytesException | Size of a chunk cannot be read since the reader's underlying stream doesn't have enough bytes.
 
 ---------------
 
