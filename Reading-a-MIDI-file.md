@@ -28,7 +28,7 @@ Type | Description
 [UnauthorizedAccessException](https://msdn.microsoft.com/library/system.unauthorizedaccessexception(v=vs.110).aspx) | This operation is not supported on the current platform. *-or-* *filePath* specified a directory. *-or-* The caller does not have the required permission.
 NoHeaderChunkException | There is no header chunk in a file.
 InvalidChunkSizeException | Actual header or track chunk's size differs from the one declared in its header and that should be treated as error according to the *settings*.
-UnknownChunkIdException | Chunk to be read has unknown ID and that should be treated as error accordng to the *settings*.
+UnknownChunkException | Chunk to be read has unknown ID and that should be treated as error accordng to the *settings*.
 UnexpectedTrackChunksCountException | Actual track chunks count differs from the expected one and that should be treated as error according to the specified *settings*.
 UnknownFileFormatException | The header chunk contains unknown file format and ```UnknownFileFormatPolicy``` property of the *settings* set to ```UnknownFileFormatPolicy.Abort```.
 InvalidChannelEventParameterValueException | Value of a channel event's parameter just read is invalid.
