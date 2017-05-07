@@ -16,6 +16,11 @@ Initializes a new instance of the ```MidiFile``` with the default time division 
 
 Note that header chunks cannot be added into the collection since it may cause inconsistence in the file structure. Header chunk with appropriate information will be written to a file automatically on ```MidiFile.Write```.
 
+Exception | Description
+--------- | -----------
+[ArgumentNullException](https://msdn.microsoft.com/library/system.argumentnullexception(v=vs.110).aspx) | *chunks* is null.
+[ArgumentException](https://msdn.microsoft.com/library/system.argumentexception(v=vs.110).aspx) | *chunks* contain instances of ```HeaderChunk```. *-or-* *chunks* contain null.
+
 ## Properties
 
 ### TimeDivision
@@ -51,6 +56,10 @@ public MidiFileFormat? OriginalFormat { get; }
 Gets original format of the file was read. This property returns null for the ```MidiFile``` created by constructor.
 
 Type of this property is ```MidiFileFormat?```.
+
+Exception | Description
+--------- | -----------
+UnknownFileFormatException | File format is unknown.
 
 ## Methods
 
