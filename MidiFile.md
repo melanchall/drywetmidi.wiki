@@ -6,13 +6,13 @@
 public MidiFile()
 ```
 
-Initializes a new instance of the <see cref="MidiFile"/> with the default time division and empty collection of chunks. Default time division is 96 ticks per quarter note.
+Initializes a new instance of the ```MidiFile``` with the default time division and empty collection of chunks. Default time division is 96 ticks per quarter note.
 
 ```csharp
 public MidiFile(IEnumerable<MidiChunk> chunks)
 ```
 
-Initializes a new instance of the <see cref="MidiFile"/> with the default time division the specified chunks.
+Initializes a new instance of the ```MidiFile``` with the default time division the specified chunks.
 
 Note that header chunks cannot be added into the collection since it may cause inconsistence in the file structure. Header chunk with appropriate information will be written to a file automatically on ```MidiFile.Write```.
 
@@ -41,6 +41,16 @@ Gets collection of chunks of a MIDI file. MIDI Files are made up of chunks. Сol
 This property returns collection which always is not null so it is safe to omit checking it for null every time you want to use its members.
 
 Type of this property is ```ChunksCollection``` which contains methods to manage chunks of the file.
+
+### OriginalFormat
+
+```csharp
+public MidiFileFormat? OriginalFormat { get; }
+```
+
+Gets original format of the file was read. This property returns null for the ```MidiFile``` created by constructor.
+
+Type of this property is ```MidiFileFormat?```.
 
 ## Methods
 
