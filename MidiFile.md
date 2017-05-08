@@ -31,7 +31,7 @@ public TimeDivision TimeDivision { get; set; }
 
 Gets or sets a time division of a MIDI file. Time division specifies the meaning of the delta-times of events. There are two types of the time division: ticks per quarter note and SMPTE. The first type represented in the DryWetMIDI by ```TicksPerQuarterNoteTimeDivision``` class and the second one represented by ```SmpteTimeDivision``` class.
 
-Default value is an instance of the ```TicksPerQuarterNoteTimeDivision``` with 96 ticks per quarter note.
+Default value is an instance of the ```TicksPerQuarterNoteTimeDivision``` with 96 ticks per quarter note. If the file was read without the header chunk presented in it the ```TimeDivision``` will be set to null.
 
 Type of this property is ```TimeDivision``` which is base class for all the divisions described above.
 
@@ -50,16 +50,17 @@ Type of this property is ```ChunksCollection``` which contains methods to manage
 ### OriginalFormat
 
 ```csharp
-public MidiFileFormat? OriginalFormat { get; }
+public MidiFileFormat OriginalFormat { get; }
 ```
 
-Gets original format of the file was read. This property returns null for the ```MidiFile``` created by constructor.
+Gets original format of the file was read. This property will throw an [InvalidOperationException](https://msdn.microsoft.com/library/system.invalidoperationexception(v=vs.110).aspx) if the ```MidiFile``` was created by constructor or was read without header chunk presented in it.
 
-Type of this property is ```MidiFileFormat?```.
+Type of this property is ```MidiFileFormat```.
 
 Exception | Description
 --------- | -----------
 UnknownFileFormatException | File format is unknown.
+[InvalidOperationException](https://msdn.microsoft.com/library/system.invalidoperationexception(v=vs.110).aspx) | Unable to get original format of the file.
 
 ## Methods
 
