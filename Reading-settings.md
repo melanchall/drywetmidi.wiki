@@ -89,6 +89,28 @@ Value | Description
 Abort | Abort reading and throw an ```InvalidChannelEventParameterValueException```.
 ReadValid | Read byte and take its lower seven bits as the final value.
 
+### NotEnoughBytesPolicy
+
+Gets or sets reaction of the reading engine on lack of bytes in the underlying stream that are needed to read some value (for example, DWORD requires 4 bytes available). The default is ```NotEnoughBytesPolicy.Abort```. If ```NotEnoughBytesPolicy.Abort``` is used an instance of the ```NotEnoughBytesException``` will be thrown if the reader's underlying stream doesn't have enough bytes to read a value.
+
+The type of this property is ```NotEnoughBytesPolicy``` enum. Values are listed in the table below.
+
+Value | Description
+----- | -----------
+Abort | Abort reading and throw an ```NotEnoughBytesException```.
+Ignore | Ignore lack of bytes in the reader's underlying stream and just end reading.
+
+### NoHeaderChunkPolicy
+
+Gets or sets reaction of the reading engine on missing of the header chunk in the MIDI file. The default is ```NoHeaderChunkPolicy.Abort```. If ```NoHeaderChunkPolicy.Abort``` is used an instance of the ```NoHeaderChunkException``` will be thrown if the MIDI file doesn't contain the header chunk. If ```NoHeaderChunkPolicy.Ignore``` is used the result file's ```TimeDivision``` will be null and ```OriginalFormat``` will throw an [InvalidOperationException](https://msdn.microsoft.com/library/system.invalidoperationexception(v=vs.110).aspx).
+
+The type of this property is ```NoHeaderChunkPolicy``` enum. Values are listed in the table below.
+
+Value | Description
+----- | -----------
+Abort | Abort reading and throw an ```NoHeaderChunkException```.
+Ignore | Ignore missing of the header chunk.
+
 ### CustomChunksTypes
 
 Gets or sets collection of custom chunks types. These types must be derived from the ```MidiChunk``` class and have parameterless constructor. No exception will be thrown if some types don't meet these requirements.
