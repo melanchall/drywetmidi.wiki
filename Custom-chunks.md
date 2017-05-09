@@ -125,7 +125,10 @@ protected override void WriteContent(MidiWriter writer, WritingSettings settings
 
         var comment = change.Comment;
         if (string.IsNullOrEmpty(comment))
+        {
             writer.WriteVlqNumber(0);
+            continue;
+        }
 
         var commentBytes = Encoding.Unicode.GetBytes(comment.ToCharArray());
         writer.WriteVlqNumber(commentBytes.Length);
