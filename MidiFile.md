@@ -19,7 +19,7 @@ Note that header chunks cannot be added into the collection since it may cause i
 Exception | Description
 --------- | -----------
 [ArgumentNullException](https://msdn.microsoft.com/library/system.argumentnullexception(v=vs.110).aspx) | *chunks* is null.
-[ArgumentException](https://msdn.microsoft.com/library/system.argumentexception(v=vs.110).aspx) | *chunks* contain instances of ```HeaderChunk```. *-or-* *chunks* contain null.
+[ArgumentException](https://msdn.microsoft.com/library/system.argumentexception(v=vs.110).aspx) | *chunks* contain null.
 
 ## Properties
 
