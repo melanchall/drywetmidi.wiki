@@ -2,9 +2,9 @@ Meta events specify non-MIDI information useful to this format or to sequencers.
 
 For example we want to create an event which will hold an image. Custom meta event must be derived from the ```MetaEvent``` and must implement four abstract protected methods:
 
-* ```ReadContentData```;
-* ```WriteContentData```;
-* ```GetContentDataSize```;
+* ```ReadContent```;
+* ```WriteContent```;
+* ```GetContentSize```;
 * ```CloneEvent```.
 
 Also the class must have parameterless constructor.
@@ -23,17 +23,17 @@ public sealed class ImageEvent : MetaEvent
 
     public Image Image { get; set; }
 
-    protected override void ReadContentData(MidiReader reader, ReadingSettings settings, int size)
+    protected override void ReadContent(MidiReader reader, ReadingSettings settings, int size)
     {
         throw new NotImplementedException();
     }
 
-    protected override void WriteContentData(MidiWriter writer, WritingSettings settings)
+    protected override void WriteContent(MidiWriter writer, WritingSettings settings)
     {
         throw new NotImplementedException();
     }
 
-    protected override int GetContentDataSize()
+    protected override int GetContentSize()
     {
         throw new NotImplementedException();
     }
@@ -45,10 +45,10 @@ public sealed class ImageEvent : MetaEvent
 }
 ```
 
-Now we implement methods mentioned above. Start from the ```ReadContentData```:
+Now we implement methods mentioned above. Start from the ```ReadContent```:
 
 ```csharp
-protected override void ReadContentData(MidiReader reader, ReadingSettings settings, int size)
+protected override void ReadContent(MidiReader reader, ReadingSettings settings, int size)
 {
     if (size == 0)
         return;
@@ -60,14 +60,12 @@ protected override void ReadContentData(MidiReader reader, ReadingSettings setti
 }
 ```
 
-Every meta event contains size of the event's content. Size is passed to ```ReadContentData``` through *size* parameter so we know how much bytes we need to read in order to restore an image.
+Every meta event contains size of the event's content. Size is passed to ```ReadContent``` through *size* parameter so we know how much bytes we need to read in order to restore an image.
 
-```ReadingSettings``` is not a sealed class so you can derive from it and pass your custom settings through *settings* parameter and then do some special actions while reading the event's content.
-
-Now let's implement ```WriteContentData```:
+Now let's implement ```WriteContent```:
 
 ```csharp
-protected override void WriteContentData(MidiWriter writer, WritingSettings settings)
+protected override void WriteContent(MidiWriter writer, WritingSettings settings)
 {
     if (Image == null)
         return;
@@ -79,12 +77,10 @@ protected override void WriteContentData(MidiWriter writer, WritingSettings sett
 }
 ```
 
-```WritingSettings``` is not a sealed class so you can derive from it and pass your custom settings through *settings* parameter and then do some special actions while writing the event's content.
-
-Now we have to implement ```GetContentDataSize```:
+Now we have to implement ```GetContentSize```:
 
 ```csharp
-protected override int GetContentDataSize()
+protected override int GetContentSize()
 {
     if (Image == null)
         return 0;
