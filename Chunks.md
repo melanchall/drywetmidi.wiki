@@ -59,10 +59,10 @@ public sealed class UnknownChunk : MidiChunk
 {
     // ...
 
-    public byte[] Data { get; set; }
+    public byte[] Data { get; }
 
     // ...
 }
 ```
 
-This class represents any unknown chunk was encountered by the reading engine. If you want that chunks with specific ID be read as instances of your custom class you need to implement custom chunk according with instructions provided on the [Custom chunks](https://github.com/melanchall/drywetmidi/wiki/Custom-chunks) page and pass information about it to the ```Read``` method of the ```MidiFile```.
+This class represents any unknown chunk was encountered by the reading engine. You cannot create an instance of the ```UnknownChunk``` or set its ```Data``` property. If you want that chunks with specific ID be read as instances of your custom class you need to implement custom chunk according with instructions provided on the [Custom chunks](https://github.com/melanchall/drywetmidi/wiki/Custom-chunks) page and pass information about it to the ```Read``` method of the ```MidiFile```.
