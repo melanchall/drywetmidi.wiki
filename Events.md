@@ -1,1 +1,1 @@
-// TODO
+![Events class diagram](https://github.com/melanchall/drywetmidi/blob/develop/DryWetMidi/ClassDiagrams/EventsClassDiagram.png)
