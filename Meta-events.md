@@ -301,7 +301,7 @@ public sealed class UnknownMetaEvent : MetaEvent
 {
     // ...
     public byte StatusByte { get; }
-    public byte[] Data { get; private set; }
+    public byte[] Data { get; }
     // ...
 }
 ```
