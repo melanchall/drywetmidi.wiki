@@ -8,6 +8,10 @@ Channel events represent instructions for playing devices of how to generate sou
 * [Pitch Bend](#pitch-bend)
 * [Program Change](#program-change)
 
+The class diagram below shows channel event types in the DryWetMIDI:
+
+![Channel events class diagram](https://github.com/melanchall/drywetmidi/blob/develop/DryWetMidi/ClassDiagrams/ChannelEventsClassDiagram.png)
+
 ```csharp
 public abstract class ChannelEvent : MidiEvent
 {
