@@ -11,7 +11,7 @@ Visit pages below to learn how to use the DryWetMIDI.
 * [Writing settings](https://github.com/melanchall/drymidi/wiki/Writing-settings)
 -----------
 ### File structure
-* [MidiFile](https://github.com/melanchall/drywetmidi/wiki/MidiFile)
+* [File](https://github.com/melanchall/drywetmidi/wiki/MidiFile)
 * [Chunks](https://github.com/melanchall/drywetmidi/wiki/Chunks)
 * [Events](https://github.com/melanchall/drywetmidi/wiki/Events)
     * [Channel events](https://github.com/melanchall/drywetmidi/wiki/Channel-events)
