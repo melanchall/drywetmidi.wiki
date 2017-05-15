@@ -12,6 +12,8 @@ The class diagram below shows channel event types in the DryWetMIDI:
 
 ![Channel events class diagram](https://github.com/melanchall/drywetmidi/blob/develop/DryWetMidi/ClassDiagrams/ChannelEventsClassDiagram.png)
 
+```ChannelEvent``` is the base class which represents channel event.
+
 ```csharp
 public abstract class ChannelEvent : MidiEvent
 {
@@ -20,6 +22,8 @@ public abstract class ChannelEvent : MidiEvent
     // ...
 }
 ```
+
+This class has the ```Channel``` property of the ```FourBitNumber``` type. ```FourBitNumber``` is the structure that represents positive integer number from 0 to 15.
 
 ### Channel Aftertouch
 
