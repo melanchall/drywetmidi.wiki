@@ -38,3 +38,45 @@ public abstract class MetaEvent : MidiEvent
     // ...
 }
 ```
+
+This class has three protected abstract methods which must be implemented by any non-abstract class derived from ```MetaEvent```. These methods need to be correctly implemented when you create your custom meta events. Visit [Custom meta events](https://github.com/melanchall/drywetmidi/wiki/Custom-meta-events) page to learn more.
+
+Let's see on all meta event classes presented in the DryWetMIDI.
+
+### Channel Prefix
+
+### End of Track
+
+### Key Signature
+
+### Port Prefix
+
+### Sequence Number
+
+### Sequencer Specific
+
+### Set Tempo
+
+### SMPTE Offset
+
+### Time Signature
+
+### Copyright Notice
+
+### Cue Point
+
+### Device Name
+
+### Instrument Name
+
+### Lyric
+
+### Marker
+
+### Program Name
+
+### Sequence/Track Name
+
+### Text
+
+### Unknown
