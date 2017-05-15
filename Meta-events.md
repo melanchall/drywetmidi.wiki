@@ -16,7 +16,7 @@ Meta events represent non-MIDI data useful for the MIDI format. MIDI file can co
 * [Lyric](#lyric)
 * [Marker](#marker)
 * [Program Name](#program-name)
-* [Sequence/Track Name](#sequence-track-name)
+* [Sequence/Track Name](#sequencetrack-name)
 * [Text](#text)
 * [Unknown](#unknown)
 
@@ -45,38 +45,181 @@ Let's see on all meta event classes presented in the DryWetMIDI.
 
 ### Channel Prefix
 
+```csharp
+public sealed class ChannelPrefixEvent : MetaEvent
+{
+    // ...
+    public ChannelPrefixEvent() { /*...*/ }
+    // ...
+    public ChannelPrefixEvent(byte channel) { /*...*/ }
+    // ...
+
+    public byte Channel { get; set; }
+    // ...
+}
+```
+
 ### End of Track
+
+```EndOfTrackEvent``` class is internal and cannot be created by user of the DryWetMIDI.
 
 ### Key Signature
 
+```csharp
+public sealed class KeySignatureEvent : MetaEvent
+{
+    // ...
+    public const sbyte DefaultKey = 0;
+    public const byte DefaultScale = 0;
+    // ...
+
+    public KeySignatureEvent() { /*...*/ }
+    // ...
+    public KeySignatureEvent(sbyte key, byte scale) { /*...*/ }
+    // ...
+
+    public sbyte Key { get; set; }
+    // ...
+    public byte Scale { get; set; }
+    // ...
+}
+```
+
 ### Port Prefix
+
+```csharp
+public sealed class PortPrefixEvent : MetaEvent
+{
+    // ...
+    public PortPrefixEvent() { /*...*/ }
+    // ...
+    public PortPrefixEvent(byte port) { /*...*/ }
+    // ...
+
+    public byte Port { get; set; }
+    // ...
+}
+```
 
 ### Sequence Number
 
+```csharp
+public sealed class SequenceNumberEvent : MetaEvent
+{
+    // ...
+    public SequenceNumberEvent() { /*...*/ }
+    // ...
+    public SequenceNumberEvent(short number) { /*...*/ }
+    // ...
+
+    public short Number { get; set; }
+    // ...
+}
+```
+
 ### Sequencer Specific
+
+```csharp
+public sealed class SequencerSpecificEvent : MetaEvent
+{
+    // ...
+    public SequencerSpecificEvent() { /*...*/ }
+    // ...
+    public SequencerSpecificEvent(byte[] data) { /*...*/ }
+    // ...
+
+    public byte[] Data { get; set; }
+    // ...
+}
+```
 
 ### Set Tempo
 
+```csharp
+public sealed class SetTempoEvent : MetaEvent
+{
+    // ...
+    public const long DefaultTempo = 500000;
+    // ...
+
+    public SetTempoEvent() { /*...*/ }
+    // ...
+    public SetTempoEvent(long microsecondsPerBeat) { /*...*/ }
+    // ...
+
+    public long MicrosecondsPerBeat { get; set; }
+    // ...
+}
+```
+
 ### SMPTE Offset
+
+```csharp
+
+```
 
 ### Time Signature
 
+```csharp
+
+```
+
 ### Copyright Notice
+
+```csharp
+
+```
 
 ### Cue Point
 
+```csharp
+
+```
+
 ### Device Name
+
+```csharp
+
+```
 
 ### Instrument Name
 
+```csharp
+
+```
+
 ### Lyric
+
+```csharp
+
+```
 
 ### Marker
 
+```csharp
+
+```
+
 ### Program Name
+
+```csharp
+
+```
 
 ### Sequence/Track Name
 
+```csharp
+
+```
+
 ### Text
 
+```csharp
+
+```
+
 ### Unknown
+
+```csharp
+
+```
