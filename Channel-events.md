@@ -1,4 +1,12 @@
-## ChannelEvent
+Channel events represent instructions for playing devices of how to generate sound. MIDI file can contain following channel events:
+
+* [Channel Aftertouch](#channel-aftertouch)
+* Control Change
+* Note Aftertouch
+* Note On
+* Note Off
+* Pitch Bend
+* Program Change
 
 ```csharp
 public abstract class ChannelEvent : MidiEvent
@@ -9,7 +17,7 @@ public abstract class ChannelEvent : MidiEvent
 }
 ```
 
-### ChannelAftertouchEvent
+### Channel Aftertouch
 
 ```csharp
 public sealed class ChannelAftertouchEvent : ChannelEvent
@@ -60,24 +68,6 @@ public sealed class NoteAftertouchEvent : ChannelEvent
 }
 ```
 
-### NoteOffEvent
-
-```csharp
-public sealed class NoteOffEvent : ChannelEvent
-{
-    // ...
-    public NoteOffEvent() { /*...*/ }
-    // ...
-    public NoteOffEvent(SevenBitNumber noteNumber, SevenBitNumber velocity) { /*...*/ }
-    // ...
-
-    public SevenBitNumber NoteNumber { get; set; }
-    // ...
-    public SevenBitNumber Velocity { get; set; }
-    // ...
-}
-```
-
 ### NoteOnEvent
 
 ```csharp
@@ -87,6 +77,24 @@ public sealed class NoteOnEvent : ChannelEvent
     public NoteOnEvent() { /*...*/ }
     // ...
     public NoteOnEvent(SevenBitNumber noteNumber, SevenBitNumber velocity) { /*...*/ }
+    // ...
+
+    public SevenBitNumber NoteNumber { get; set; }
+    // ...
+    public SevenBitNumber Velocity { get; set; }
+    // ...
+}
+```
+
+### NoteOffEvent
+
+```csharp
+public sealed class NoteOffEvent : ChannelEvent
+{
+    // ...
+    public NoteOffEvent() { /*...*/ }
+    // ...
+    public NoteOffEvent(SevenBitNumber noteNumber, SevenBitNumber velocity) { /*...*/ }
     // ...
 
     public SevenBitNumber NoteNumber { get; set; }
