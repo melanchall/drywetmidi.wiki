@@ -5,7 +5,7 @@ MIDI data is stored in a MIDI file as *events*. Events are placed inside track c
 
 Image below shows the class diagram of event types in the DryWetMIDI:
 
-![Events class diagram](https://github.com/melanchall/drywetmidi/blob/develop/DryWetMidi/ClassDiagrams/EventsClassDiagram.png)
+![Events class diagram](https://github.com/melanchall/drywetmidi/blob/develop/Images/ClassDiagrams/EventsClassDiagram.png)
 
 ```MidiEvent``` is the base class which represents a MIDI event. It has one public property ```DeltaTime```. Delta-time is the offset from the previous event. If the first event in a track chunk occurs at the very beginning of a track, or if two events occur simultaneously, a delta-time of zero is used. Delta-time is in some fraction of a beat (or a second, for recording a track with SMPTE times), as specified by the file's time division.
 
