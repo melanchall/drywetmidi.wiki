@@ -10,7 +10,7 @@ Channel events represent instructions for playing devices of how to generate sou
 
 The class diagram below shows channel event types in the DryWetMIDI:
 
-![Channel events class diagram](https://github.com/melanchall/drywetmidi/blob/develop/DryWetMidi/ClassDiagrams/ChannelEventsClassDiagram.png)
+![Channel events class diagram](https://github.com/melanchall/drywetmidi/blob/develop/Images/ClassDiagrams/ChannelEventsClassDiagram.png)
 
 ```ChannelEvent``` is the base class which represents channel event.
 
