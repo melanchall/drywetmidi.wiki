@@ -109,9 +109,9 @@ public sealed class SequenceNumberEvent : MetaEvent
 {
     // ...
     public SequenceNumberEvent() { /*...*/ }
-    public SequenceNumberEvent(short number) { /*...*/ }
+    public SequenceNumberEvent(ushort number) { /*...*/ }
     // ...
-    public short Number { get; set; }
+    public ushort Number { get; set; }
     // ...
 }
 ```
