@@ -35,7 +35,7 @@ InvalidChannelEventParameterValueException | Value of a channel event's paramete
 UnknownChannelEventException | Reader has encountered an unknown channel event.
 NotEnoughBytesException | MIDI file cannot be read since the reader's underlying stream doesn't have enough bytes.
 UnexpectedRunningStatusException | Unexpected running status is encountered.
-MissedEndOfTrackEventException | Track chunk doesn't end with *End Of Track* event.
+MissedEndOfTrackEventException | Track chunk doesn't end with *End Of Track* event and that should be treated as error accordng to the specified *settings*.
 
 ---------------
 
