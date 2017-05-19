@@ -153,8 +153,14 @@ public sealed class SmpteOffsetEvent : MetaEvent
 {
     // ...
     public SmpteOffsetEvent() { /*...*/ }
-    public SmpteOffsetEvent(byte hours, byte minutes, byte seconds, byte frames, byte subFrames) { /*...*/ }
+    public SmpteOffsetEvent(SmpteFormat format,
+                            byte hours,
+                            byte minutes,
+                            byte seconds,
+                            byte frames,
+                            byte subFrames) { /*...*/ }
     // ...
+    public SmpteFormat Format { get; set; }
     public byte Hours { get; set; }
     public byte Minutes { get; set; }
     public byte Seconds { get; set; }
@@ -171,16 +177,19 @@ public sealed class TimeSignatureEvent : MetaEvent
 {
     // ...
     public const byte DefaultNumerator = 4;
-    public const byte DefaultDenominator = 2;
-    public const byte DefaultClocks = 24;
+    public const byte DefaultDenominator = 4;
+    public const byte DefaultClocksPerClick = 24;
     public const byte Default32ndNotesPerBeat = 8;
     // ...
     public TimeSignatureEvent() { /*...*/ }
-    public TimeSignatureEvent(byte numerator, byte denominator, byte clocks, byte numberOf32ndNotesPerBeat) { /*...*/ }
+    public TimeSignatureEvent(byte numerator,
+                              byte denominator,
+                              byte clocksPerClick,
+                              byte numberOf32ndNotesPerBeat) { /*...*/ }
     // ...
     public byte Numerator { get; set; }
     public byte Denominator { get; set; }
-    public byte Clocks { get; set; }
+    public byte ClocksPerClick { get; set; }
     public byte NumberOf32ndNotesPerBeat { get; set; }
     // ...
 }
