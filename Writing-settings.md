@@ -14,7 +14,6 @@ DeleteDefaultKeySignature | Don't write default *Key Signature* message. Default
 DeleteDefaultSetTempo | Don't write default *Set Tempo* message. Default tempo is 500,000 microseconds per beat.
 DeleteUnknownMetaMessages | Don't write instances of the ```UnknownMetaMessage```.
 DeleteUnknownChunks | Don't write instances of the ```UnknownChunk```.
-DeleteRedundantMessages | Don't write redundant messages. For example if there are two equal *Key Signature* consecutive messages the second one is useless and can be delete on writing.
 Default | Use default compression on the MIDI data to write. This option is combination of other ones and turns on all options that don't lead to data losing (for example, unknown meta messages): ```UseRunningStatus```, ```NoteOffAsSilentNoteOn```, ```DeleteDefaultTimeSignature```, ```DeleteDefaultKeySignature```, ```DeleteDefaultSetTempo```, ```DeleteRedundantMessages```.
 
 ### CustomMetaMessageTypes
