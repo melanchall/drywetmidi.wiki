@@ -1,0 +1,1 @@
+![Channel events class diagram](https://github.com/melanchall/drywetmidi/blob/develop/Images/dwm-logo.png)
