@@ -32,6 +32,7 @@ UnknownChunkException | Chunk to be read has unknown ID and that should be treat
 UnexpectedTrackChunksCountException | Actual track chunks count differs from the expected one and that should be treated as error according to the specified *settings*.
 UnknownFileFormatException | The header chunk contains unknown file format and ```UnknownFileFormatPolicy``` property of the *settings* set to ```UnknownFileFormatPolicy.Abort```.
 InvalidChannelEventParameterValueException | Value of a channel event's parameter just read is invalid.
+InvalidMetaEventParameterValueException | Value of a meta event's parameter just read is invalid.
 UnknownChannelEventException | Reader has encountered an unknown channel event.
 NotEnoughBytesException | MIDI file cannot be read since the reader's underlying stream doesn't have enough bytes.
 UnexpectedRunningStatusException | Unexpected running status is encountered.
