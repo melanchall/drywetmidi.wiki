@@ -88,6 +88,19 @@ Value | Description
 ----- | -----------
 Abort | Abort reading and throw an ```InvalidChannelEventParameterValueException```.
 ReadValid | Read byte and take its lower seven bits as the final value.
+SnapToLimits | Read value and snap it to limits of the allowable range if it is out of them.
+
+### InvalidMetaEventParameterValuePolicy
+
+Gets or sets reaction of the reading engine on invalid value of a meta event's parameter value. For example, 255 is the invalid value for the Key of a Key SignatureEvent event and will be processed according with this policy. The default is
+```InvalidMetaEventParameterValuePolicy.Abort```. If ```InvalidMetaEventParameterValuePolicy.Abort``` is used an instance of the ```InvalidMetaEventParameterValueException``` will be thrown if event's parameter value just read is invalid.
+
+The type of this property is ```InvalidMetaEventParameterValuePolicy``` enum. Values are listed in the table below.
+
+Value | Description
+----- | -----------
+Abort | Abort reading and throw an ```InvalidMetaEventParameterValueException```.
+SnapToLimits | Read value and snap it to limits of the allowable range if it is out of them.
 
 ### NotEnoughBytesPolicy
 
