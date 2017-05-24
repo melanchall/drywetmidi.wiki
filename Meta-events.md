@@ -95,9 +95,9 @@ public sealed class PortPrefixEvent : MetaEvent
 {
     // ...
     public PortPrefixEvent() { /*...*/ }
-    public PortPrefixEvent(SevenBitNumber port) { /*...*/ }
+    public PortPrefixEvent(byte port) { /*...*/ }
     // ...
-    public SevenBitNumber Port { get; set; }
+    public byte Port { get; set; }
     // ...
 }
 ```
