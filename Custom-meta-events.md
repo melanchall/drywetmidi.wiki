@@ -1,11 +1,11 @@
 Meta events specify non-MIDI information useful to this format or to sequencers. As with chunks, future or custom meta events may be designed. Format of meta events allows to programs which don't know about these new events to skip them. DryWetMIDI allows you to implement custom meta events which can be written to a MIDI file track chunk and be read from it.
 
-For example we want to create an event which will hold an image. Custom meta event must be derived from the ```MetaEvent``` and must implement four abstract protected methods:
+For example we want to create an event which will hold an image. Custom meta event must be derived from the `MetaEvent` and must implement four abstract methods:
 
-* ```ReadContent```;
-* ```WriteContent```;
-* ```GetContentSize```;
-* ```CloneEvent```.
+* `ReadContent`;
+* `WriteContent`;
+* `GetContentSize`;
+* `Clone`.
 
 Also the class must have parameterless constructor.
 
@@ -45,7 +45,7 @@ public sealed class ImageEvent : MetaEvent
 }
 ```
 
-Now we implement methods mentioned above. Start from the ```ReadContent```:
+Now we implement methods mentioned above. Start from the `ReadContent`:
 
 ```csharp
 protected override void ReadContent(MidiReader reader, ReadingSettings settings, int size)
@@ -60,9 +60,9 @@ protected override void ReadContent(MidiReader reader, ReadingSettings settings,
 }
 ```
 
-Every meta event contains size of the event's content. Size is passed to ```ReadContent``` through *size* parameter so we know how much bytes we need to read in order to restore an image.
+Every meta event contains size of the event's content. Size is passed to `ReadContent` through *size* parameter so we know how much bytes we need to read in order to restore an image.
 
-Now let's implement ```WriteContent```:
+Now let's implement `WriteContent`:
 
 ```csharp
 protected override void WriteContent(MidiWriter writer, WritingSettings settings)
@@ -77,7 +77,7 @@ protected override void WriteContent(MidiWriter writer, WritingSettings settings
 }
 ```
 
-Now we have to implement ```GetContentSize```:
+Now we have to implement `GetContentSize`:
 
 ```csharp
 protected override int GetContentSize()
@@ -94,10 +94,10 @@ protected override int GetContentSize()
 
 Value returned by this method will be written to the event as its content size.
 
-All events implement [ICloneable](https://msdn.microsoft.com/library/system.icloneable(v=vs.110).aspx) interface so we need to write some code to support it:
+To support cloning of an event we need to implement `Clone` method:
 
 ```csharp
-protected override MidiEvent CloneEvent()
+public override MidiEvent Clone()
 {
     return new ImageEvent(Image?.Clone() as Image);
 }
