@@ -27,6 +27,18 @@ This class has the ```Channel``` property of the ```FourBitNumber``` type. ```Fo
 
 ```FourBitNumber``` and ```SevenBitNumber``` are data types that represent valid ranges for some properties of MIDI events. DryWetMIDI uses value validation on data type level via casting user values to specific types rather than checking on out-of-range in all the event classes property setters. These types have explicit operators to cast standard .NET integer numbers to them and implicit operators to cast to [```byte```](https://msdn.microsoft.com/library/system.byte(v=vs.110).aspx).
 
+`NoteEvent` is the base class for Note On and Note Off events:
+
+```csharp
+public sealed class NoteEvent : ChannelEvent
+{
+    // ...
+    public SevenBitNumber NoteNumber { get; set; }
+    public SevenBitNumber Velocity { get; set; }
+    // ...
+}
+```
+
 Let's see on all channel event classes presented in the DryWetMIDI.
 
 ### Channel Aftertouch
@@ -76,14 +88,11 @@ public sealed class NoteAftertouchEvent : ChannelEvent
 ### Note On
 
 ```csharp
-public sealed class NoteOnEvent : ChannelEvent
+public sealed class NoteOnEvent : NoteEvent
 {
     // ...
     public NoteOnEvent() { /*...*/ }
     public NoteOnEvent(SevenBitNumber noteNumber, SevenBitNumber velocity) { /*...*/ }
-    // ...
-    public SevenBitNumber NoteNumber { get; set; }
-    public SevenBitNumber Velocity { get; set; }
     // ...
 }
 ```
@@ -91,14 +100,11 @@ public sealed class NoteOnEvent : ChannelEvent
 ### Note Off
 
 ```csharp
-public sealed class NoteOffEvent : ChannelEvent
+public sealed class NoteOffEvent : NoteEvent
 {
     // ...
     public NoteOffEvent() { /*...*/ }
     public NoteOffEvent(SevenBitNumber noteNumber, SevenBitNumber velocity) { /*...*/ }
-    // ...
-    public SevenBitNumber NoteNumber { get; set; }
-    public SevenBitNumber Velocity { get; set; }
     // ...
 }
 ```
