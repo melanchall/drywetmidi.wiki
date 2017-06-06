@@ -5,7 +5,7 @@ For example we want to create an event which will hold an image. Custom meta eve
 * `ReadContent`;
 * `WriteContent`;
 * `GetContentSize`;
-* `Clone`.
+* `CloneEvent`.
 
 Also the class must have parameterless constructor.
 
@@ -94,10 +94,10 @@ protected override int GetContentSize()
 
 Value returned by this method will be written to the event as its content size.
 
-To support cloning of an event we need to implement `Clone` method:
+To support cloning of an event we need to implement `CloneEvent` method:
 
 ```csharp
-public override MidiEvent Clone()
+public override MidiEvent CloneEvent()
 {
     return new ImageEvent(Image?.Clone() as Image);
 }
