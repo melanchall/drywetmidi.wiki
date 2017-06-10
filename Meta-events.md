@@ -139,9 +139,9 @@ public sealed class SetTempoEvent : MetaEvent
     public const long DefaultTempo = 500000;
     // ...
     public SetTempoEvent() { /*...*/ }
-    public SetTempoEvent(long microsecondsPerBeat) { /*...*/ }
+    public SetTempoEvent(long microsecondsPerQarterNote) { /*...*/ }
     // ...
-    public long MicrosecondsPerBeat { get; set; }
+    public long MicrosecondsPerQarterNote { get; set; }
     // ...
 }
 ```
