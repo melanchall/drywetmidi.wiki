@@ -22,6 +22,7 @@
 * [Events absolute time](https://github.com/melanchall/drywetmidi/wiki/Events-absolute-time)
 * [Notes](https://github.com/melanchall/drywetmidi/wiki/Notes)
 * [Chords](https://github.com/melanchall/drywetmidi/wiki/Chords)
+* [Tempo map](https://github.com/melanchall/drywetmidi/wiki/Tempo-map)
 -----------
 * [Time](https://github.com/melanchall/drywetmidi/wiki/Time)
 * [Length](https://github.com/melanchall/drywetmidi/wiki/Length)
