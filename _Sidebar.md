@@ -17,3 +17,11 @@
 ### Custom data structures
 * [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunks)
 * [Custom meta events](https://github.com/melanchall/drymidi/wiki/Custom-meta-events)
+-----------
+### High-level data managing
+* [Events absolute time](https://github.com/melanchall/drywetmidi/wiki/Events-absolute-time)
+* [Notes](https://github.com/melanchall/drywetmidi/wiki/Notes)
+* [Chords](https://github.com/melanchall/drywetmidi/wiki/Chords)
+-----------
+* [Time](https://github.com/melanchall/drywetmidi/wiki/Time)
+* [Length](https://github.com/melanchall/drywetmidi/wiki/Length)
