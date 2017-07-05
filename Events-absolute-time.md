@@ -33,8 +33,6 @@ Note that `TimedEventsManager` is the basic events manager provided by DryWetMID
 
 At now special managers are:
 
-* NotesManager
-* ChordsManager
-* TempoMapManager
-
-You can learn more about these managers in corresponding Wiki pages.
+* [NotesManager](https://github.com/melanchall/drywetmidi/wiki/Notes)
+* [ChordsManager](https://github.com/melanchall/drywetmidi/wiki/Chords)
+* [TempoMapManager](https://github.com/melanchall/drywetmidi/wiki/Tempo-map)
