@@ -29,7 +29,7 @@ public sealed class TimedEvent : ITimedObject
 
 Please read [general information about events managers](https://github.com/melanchall/drywetmidi/wiki/Events-managers) prior to use `TimedEventsManager`.
 
-To get collection of all timed events being managed by the current `TimedEventsManager` you need to use `Events` property which returns `TimedEventsCollection`. `TimedEventsCollection` has methods for adding and removing timed events and also can be enumerated since it implements `IEnumerable<TimedEvent>`. In addition to these methods there are extension ones contained in `TimedObjectUtilities`. For example you can get all timed events in the first track chunk of a MIDI file at 20 seconds from the start of the file:
+To get collection of all timed events being managed by the current `TimedEventsManager` you need to use `Events` property which returns `TimedEventsCollection`. `TimedEventsCollection` has methods for adding and removing timed events and also can be enumerated since it implements `IEnumerable<TimedEvent>`. In addition to these methods there are extension ones contained in `TimedObjectUtilities`. For example, you can get all timed events in the first track chunk of a MIDI file at 20 seconds from the start of the file:
 
 ```csharp
 TempoMap tempoMap = midiFile.GetTempoMap();
