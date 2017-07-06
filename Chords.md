@@ -48,7 +48,8 @@ using (var chordsManager = midiFile.GetTrackChunks().First().ManageChords())
                                               .EndAtTime(new MetricTime(0, 0, 20),
                                                          tempoMap);
 
-    var firstChordLength = chordsEndedAt20Seconds.First().LengthAs<MetricLength>(tempoMap);
+    var firstChordLength = chordsEndedAt20Seconds.First()
+                                                 .LengthAs<MetricLength>(tempoMap);
 }
 ```
 
