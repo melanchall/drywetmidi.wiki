@@ -53,7 +53,8 @@ using (var notesManager = midiFile.GetTrackChunks().First().ManageNotes())
                                             .EndAtTime(new MetricTime(0, 0, 20),
                                                        tempoMap);
 
-    var firstNoteLength = notesEndedAt20Seconds.First().LengthAs<MetricLength>(tempoMap);
+    var firstNoteLength = notesEndedAt20Seconds.First()
+                                               .LengthAs<MetricLength>(tempoMap);
 }
 ```
 
