@@ -29,3 +29,29 @@ notesManager.SaveChanges();
 ### Simultaneous editing of `EventsCollection`
 
 On saving the manager will rewrite all content of the underlying events collection. So you shouldn't modify `EventsCollection` of a `TrackChunk` and any single event while managing events with the manager since all unsaved changes will be lost on manager's `SaveChanges` or `Dispose`.
+
+Using this code
+
+```csharp
+using (var timedEventsManager = trackChunk.ManageTimedEvents())
+using (var notesManager = trackChunk.ManageNotes())
+{
+    // All changes made with the notesManager will be lost
+}
+```
+
+or
+
+```csharp
+var timedEventsManager = trackChunk.ManageTimedEvents();
+
+var notesManager = trackChunk.ManageNotes();
+
+// All changes made with the notesManager will be lost
+
+timedEventsManager.SaveChanges();
+```
+
+will cause changes made with the instance of the `NotesManager` will be lost bacause `SaveChanges` of `timedEventsManager` executed after `SaveChanges` of `notesManager` and rewrites underlying events collection.
+
+You need to save changes made with a previous manager before managing events with the new one.
