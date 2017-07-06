@@ -1,9 +1,9 @@
 DryWetMIDI provides set of classes that help manage MIDI objects:
 
-* [TimedEventsManager](https://github.com/melanchall/drywetmidi/wiki/Events-absolute-time). Used to manage MIDI events by their absolute time.
-* [NotesManager](https://github.com/melanchall/drywetmidi/wiki/Notes). Used to manage notes of a MIDI file.
-* [ChordsManager](https://github.com/melanchall/drywetmidi/wiki/Chords). Used to manage chords of a MIDI file.
-* [TempoMapManager](https://github.com/melanchall/drywetmidi/wiki/Tempo-map). Used to manage tempo map of a MIDI file.
+* [TimedEventsManager](https://github.com/melanchall/drywetmidi/wiki/Events-absolute-time) to manage MIDI events by absolute time;
+* [NotesManager](https://github.com/melanchall/drywetmidi/wiki/Notes) to manage notes of a MIDI file;
+* [ChordsManager](https://github.com/melanchall/drywetmidi/wiki/Chords) to manage chords of a MIDI file;
+* [TempoMapManager](https://github.com/melanchall/drywetmidi/wiki/Tempo-map) to manage tempo map of a MIDI file.
 
 There are some importants things you should remember when working with all these events managers.
 
@@ -52,6 +52,4 @@ var notesManager = trackChunk.ManageNotes();
 timedEventsManager.SaveChanges();
 ```
 
-will cause changes made with the instance of the `NotesManager` will be lost bacause `SaveChanges` of `timedEventsManager` executed after `SaveChanges` of `notesManager` and rewrites underlying events collection.
-
-You need to save changes made with a previous manager before managing events with the new one.
+will cause changes made with the instance of the `NotesManager` will be lost bacause `SaveChanges` of `timedEventsManager` executed after `SaveChanges` of `notesManager` and thus rewrites underlying events collection. You need to save changes made with a previous manager before managing events with the new one.
