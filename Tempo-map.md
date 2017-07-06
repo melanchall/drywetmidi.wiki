@@ -2,7 +2,8 @@ Tempo map is a set of changes of time signature and tempo. You need to have a te
 
 ```csharp
 using (var tempoMapManager = new TempoMapManager(midiFile.TimeDivision,
-                                                 midiFile.GetTrackChunks().Select(c => c.Events)))
+                                                 midiFile.GetTrackChunks()
+                                                         .Select(c => c.Events)))
 {
     TempoMap tempoMap = tempoMapManager.TempoMap;
 
@@ -61,4 +62,19 @@ public sealed class Tempo
 }
 ```
 
-Please read [general information about events managers](https://github.com/melanchall/drywetmidi/wiki/Events-managers) prior to use TempoMapManager.
+Please read [general information about events managers](https://github.com/melanchall/drywetmidi/wiki/Events-managers) prior to use `TempoMapManager`.
+
+There is another way to get an instance of the `TempoMapManager` – through the `ManageTempoMap` extension method:
+
+```csharp
+using (var tempoMapManager = midiFile.ManageTempoMap())
+{
+    // ...
+}
+```
+
+This method and another useful ones are placed in `TempoMapManagingUtilities`. For example, to get tempo map of a MIDI file you can write:
+
+```csharp
+TempoMap tempoMap = midiFile.GetTempoMap();
+```
