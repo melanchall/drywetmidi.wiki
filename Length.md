@@ -25,5 +25,30 @@ var length = firstNote.LengthAs<MetricLength>(tempoMap);
 `MetricLength` represents length in hours, minutes, seconds and has following public members:
 
 ```csharp
-
+public sealed class MetricLength : ILength
+{
+    // ...
+    public MetricLength(long totalMicroseconds) { /*...*/ }
+    public MetricLength(MetricTime time) { /*...*/ }
+    public MetricLength(int hours, int minutes, int seconds) { /*...*/ }
+    public MetricLength(int hours, int minutes, int seconds, int milliseconds) { /*...*/ }
+    // ...
+    public long TotalMicroseconds { get; }
+    public int Hours { get; }
+    public int Minutes { get; }
+    public int Seconds { get; }
+    public int Milliseconds { get; }
+    // ...
+    public TimeSpan ToTimeSpan() { /*...*/ }
+    public string ToString(string format, IFormatProvider formatProvider) { /*...*/ }
+    public string ToString(string format) { /*...*/ }
+    // ...
+    public static MetricLength operator +(MetricLength length1, MetricLength length2) { /*...*/ }
+    public static MetricLength operator -(MetricLength length1, MetricLength length2) { /*...*/ }
+    public static bool operator <(MetricLength length1, MetricLength length2) { /*...*/ }
+    public static bool operator >(MetricLength length1, MetricLength length2) { /*...*/ }
+    public static bool operator <=(MetricLength length1, MetricLength length2) { /*...*/ }
+    public static bool operator >=(MetricLength length1, MetricLength length2) { /*...*/ }
+    // ...
+}
 ```
