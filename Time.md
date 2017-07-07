@@ -25,9 +25,10 @@ var time = firstTimedEvent.TimeAs<MusicalTime>(tempoMap);
 Knowing that you can easily calculate duration of a MIDI file:
 
 ```csharp
+TempoMap tempoMap = midiFile.GetTempoMap();
 TimeSpan midiFileDuration = midiFile.GetTimedEvents()
                                     .LastOrDefault(e => e.Event is NoteOffEvent)
-                                    ?.TimeAs<MetricTime>()
+                                    ?.TimeAs<MetricTime>(tempoMap)
                                     ?.ToTimeSpan() ?? new TimeSpan();
 ```
 
