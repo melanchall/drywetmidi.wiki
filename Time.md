@@ -54,9 +54,37 @@ public sealed class MetricTime : ITime
     public string ToString(string format, IFormatProvider formatProvider) { /*...*/ }
     public string ToString(string format) { /*...*/ }
     // ...
+    public static MetricTime operator +(MetricTime time1, MetricTime time2) { /*...*/ }
+    public static MetricTime operator -(MetricTime time1, MetricTime time2) { /*...*/ }
+    public static bool operator <(MetricTime time1, MetricTime time2) { /*...*/ }
+    public static bool operator >(MetricTime time1, MetricTime time2) { /*...*/ }
+    public static bool operator <=(MetricTime time1, MetricTime time2) { /*...*/ }
+    public static bool operator >=(MetricTime time1, MetricTime time2) { /*...*/ }
+    // ...
 }
 ```
 
-`MetricTime` has formatting methods that take format strings supported by `TimeSpan`.
-
 ## MusicalTime
+
+`MusicalTime` represents time in bars, beats, ticks and has following public members:
+
+```csharp
+public sealed class MusicalTime : ITime
+{
+    // ...
+    public MusicalTime(int bars, int beats, int ticks, int beatLength) { /*...*/ }
+    // ...
+    public int Bars { get; }
+    public int Beats { get; }
+    public int Ticks { get; }
+    public int BeatLength { get; }
+    // ...
+    public static MusicalTime operator +(MusicalTime time1, MusicalTime time2) { /*...*/ }
+    public static MusicalTime operator -(MusicalTime time1, MusicalTime time2) { /*...*/ }
+    public static bool operator <(MusicalTime time1, MusicalTime time2) { /*...*/ }
+    public static bool operator >(MusicalTime time1, MusicalTime time2) { /*...*/ }
+    public static bool operator <=(MusicalTime time1, MusicalTime time2) { /*...*/ }
+    public static bool operator >=(MusicalTime time1, MusicalTime time2) { /*...*/ }
+    // ...
+}
+```
