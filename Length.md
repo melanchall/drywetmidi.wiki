@@ -7,8 +7,8 @@ Also there is the `LengthConverter` class that allows to convert length from one
 ```csharp
 TempoMap tempoMap = midiFile.GetTempoMap();
 
-long midiLength = LengthConverter.ConvertFrom(new MetricLength(0, 1, 20), tempoMap);
-MetricLength metricLength = LengthConverter.ConvertTo<MetricLength>(midiLength, tempoMap);
+long midiLength = LengthConverter.ConvertFrom(new MetricLength(0, 1, 20), 0, tempoMap);
+MetricLength metricLength = LengthConverter.ConvertTo<MetricLength>(midiLength, 0, tempoMap);
 ```
 
 Also there are extension methods for objects that implement `ILengthedObject` interface. These methods placed in `LengthedObjectUtilities` and can take custom length objects as an argument. For example, you can get `Length` of a `Note` as an instance of the `MetricLength`:
