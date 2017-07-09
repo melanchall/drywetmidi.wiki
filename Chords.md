@@ -8,9 +8,9 @@ using (var chordsManager = new ChordsManager(trackChunk.Events))
     var threeNotesChords = chords.Where(c => c.Notes.Count() == 3);
     chords.Add(new Chord(new[]
                          {
-                             new Note(NoteName.A, 4),
-                             new Note(NoteName.B, 4),
-                             new Note(NoteName.C, 5)
+                             new Note(NoteName.A, 4) { Velocity = (SevenBitNumber)90 },
+                             new Note(NoteName.B, 4) { Velocity = (SevenBitNumber)90 },
+                             new Note(NoteName.C, 5) { Velocity = (SevenBitNumber)90 }
                          },
                          123));
 }
