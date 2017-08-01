@@ -10,7 +10,7 @@ Image below shows the class diagram of event types in the DryWetMIDI:
 `MidiEvent` is the base class which represents a MIDI event. It has one public property `DeltaTime` and one public method `Clone`. Delta-time is the offset from the previous event. If the first event in a track chunk occurs at the very beginning of a track, or if two events occur simultaneously, a delta-time of zero is used. Delta-time is in some fraction of a beat (or a second, for recording a track with SMPTE times), as specified by the file's time division.
 
 ```csharp
-public abstract class MidiEvent : ICloneable
+public abstract class MidiEvent
 {
     // ...
     public long DeltaTime { get; set; }
