@@ -33,7 +33,7 @@ public sealed class ImageEvent : MetaEvent
         throw new NotImplementedException();
     }
 
-    protected override int GetContentSize()
+    protected override int GetContentSize(WritingSettings settings)
     {
         throw new NotImplementedException();
     }
@@ -80,7 +80,7 @@ protected override void WriteContent(MidiWriter writer, WritingSettings settings
 Now we have to implement `GetContentSize`:
 
 ```csharp
-protected override int GetContentSize()
+protected override int GetContentSize(WritingSettings settings)
 {
     if (Image == null)
         return 0;
