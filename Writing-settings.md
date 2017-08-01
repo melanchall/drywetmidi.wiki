@@ -20,6 +20,12 @@ Default | Use default compression on the MIDI data to write. This option is comb
 
 Gets or sets collection of custom meta messages types. These types must be derived from the ```MetaMessage``` class and have parameterless constructor. No exception will be thrown while writing a MIDI file if some types don't meet these requirements.
 
-The type of this property is ```MessageTypesCollection```.
+The type of this property is `MessageTypesCollection`.
 
 Read the [Custom meta messages](https://github.com/melanchall/drymidi/wiki/Custom-meta-messages) page to learn more about custom meta messages support.
+
+### TextEncoding
+
+Gets or sets an encoding that will be used to write the text of a text-based meta event like _Sequence/Track Name_ or _Lyric_. The default is [`Encoding.ASCII`](https://msdn.microsoft.com/library/system.text.encoding.ascii(v=vs.110).aspx).
+
+The type of this property is [`Encoding`](https://msdn.microsoft.com/library/system.text.encoding(v=vs.110).aspx).
