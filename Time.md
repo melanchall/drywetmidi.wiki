@@ -1,9 +1,9 @@
 All times are presented in a MIDI file as some integer values meaning of which is defined by the time division of the file. In practice it can be more useful to operate by time expressed in more understandable format such as hours, minutes and seconds. DryWetMIDI provides following time classes:
 
 * [MetricTime](#metrictime) for hours, minutes, seconds;
-* [MusicalTime](#musicaltime) for bars, beats, ticks.
+* [MusicalTime](#musicaltime) for bars, beats, fraction.
 
-Also there is the `TimeConverter` class that allows to convert time from one representation to another. Note that these conversions require tempo map of a MIDI file.
+Also there is the `TimeConverter` class that allows to convert time from one representation to another. Note that these conversions require [tempo map](https://github.com/melanchall/drywetmidi/wiki/Tempo-map) of a MIDI file.
 
 ```csharp
 TempoMap tempoMap = midiFile.GetTempoMap();
@@ -19,7 +19,7 @@ Also there are extension methods for objects that implement `ITimedObject` inter
 TempoMap tempoMap = midiFile.GetTempoMap();
 
 TimedEvent firstTimedEvent = midiFile.GetTimedEvents().First();
-var time = firstTimedEvent.TimeAs<MusicalTime>(tempoMap);
+MusicalTime time = firstTimedEvent.TimeAs<MusicalTime>(tempoMap);
 ```
 
 Knowing that you can easily calculate duration of a MIDI file:
@@ -28,8 +28,7 @@ Knowing that you can easily calculate duration of a MIDI file:
 TempoMap tempoMap = midiFile.GetTempoMap();
 TimeSpan midiFileDuration = midiFile.GetTimedEvents()
                                     .LastOrDefault(e => e.Event is NoteOffEvent)
-                                    ?.TimeAs<MetricTime>(tempoMap)
-                                    ?.ToTimeSpan() ?? new TimeSpan();
+                                    ?.TimeAs<MetricTime>(tempoMap) ?? new MetricTime();
 ```
 
 ## MetricTime
@@ -37,9 +36,10 @@ TimeSpan midiFileDuration = midiFile.GetTimedEvents()
 `MetricTime` represents time in hours, minutes, seconds and has following public members:
 
 ```csharp
-public sealed class MetricTime : ITime
+public sealed class MetricTime : ITime, IFormattable
 {
     // ...
+    public MetricTime() { /*...*/ }
     public MetricTime(long totalMicroseconds) { /*...*/ }
     public MetricTime(TimeSpan timeSpan) { /*...*/ }
     public MetricTime(int hours, int minutes, int seconds) { /*...*/ }
@@ -51,12 +51,18 @@ public sealed class MetricTime : ITime
     public int Seconds { get; }
     public int Milliseconds { get; }
     // ...
-    public TimeSpan ToTimeSpan() { /*...*/ }
     public string ToString(string format, IFormatProvider formatProvider) { /*...*/ }
     public string ToString(string format) { /*...*/ }
     // ...
+    public static implicit operator MetricTime(TimeSpan timeSpan) { /*...*/ }
+    public static implicit operator TimeSpan(MetricTime time) { /*...*/ }
+    // ...
+    public static bool operator ==(MetricTime time1, MetricTime time2) { /*...*/ }
+    public static bool operator !=(MetricTime time1, MetricTime time2) { /*...*/ }
     public static MetricTime operator +(MetricTime time1, MetricTime time2) { /*...*/ }
+    public static MetricTime operator +(MetricTime time, MetricLength length) { /*...*/ }
     public static MetricTime operator -(MetricTime time1, MetricTime time2) { /*...*/ }
+    public static MetricTime operator -(MetricTime time, MetricLength length) { /*...*/ }
     public static bool operator <(MetricTime time1, MetricTime time2) { /*...*/ }
     public static bool operator >(MetricTime time1, MetricTime time2) { /*...*/ }
     public static bool operator <=(MetricTime time1, MetricTime time2) { /*...*/ }
@@ -67,21 +73,30 @@ public sealed class MetricTime : ITime
 
 ## MusicalTime
 
-`MusicalTime` represents time in bars, beats, ticks and has following public members:
+`MusicalTime` represents time in bars, beats, fraction and has following public members:
 
 ```csharp
 public sealed class MusicalTime : ITime
 {
     // ...
-    public MusicalTime(int bars, int beats, int ticks, int beatLength) { /*...*/ }
+    public MusicalTime() { /*...*/ }
+    public MusicalTime(int bars, int beats) { /*...*/ }
+    public MusicalTime(Fraction fraction) { /*...*/ }
+    public MusicalTime(int bars, int beats, Fraction fraction) { /*...*/ }
     // ...
     public int Bars { get; }
     public int Beats { get; }
-    public int Ticks { get; }
-    public int BeatLength { get; }
+    public Fraction Fraction { get; }
     // ...
+    public static implicit operator MusicalTime(Fraction fraction) { /*...*/ }
+    public static explicit operator Fraction(MusicalTime time) { /*...*/ }
+    // ...
+    public static bool operator ==(MusicalTime time1, MusicalTime time2) { /*...*/ }
+    public static bool operator !=(MusicalTime time1, MusicalTime time2) { /*...*/ }
     public static MusicalTime operator +(MusicalTime time1, MusicalTime time2) { /*...*/ }
+    public static MusicalTime operator +(MusicalTime time, MusicalLength length) { /*...*/ }
     public static MusicalTime operator -(MusicalTime time1, MusicalTime time2) { /*...*/ }
+    public static MusicalTime operator -(MusicalTime time, MusicalLength length) { /*...*/ }
     public static bool operator <(MusicalTime time1, MusicalTime time2) { /*...*/ }
     public static bool operator >(MusicalTime time1, MusicalTime time2) { /*...*/ }
     public static bool operator <=(MusicalTime time1, MusicalTime time2) { /*...*/ }
