@@ -136,6 +136,12 @@ Read the [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunk
 
 Gets or sets collection of custom meta events types. These types must be derived from the ```MetaEvent``` class and have parameterless constructor. No exception will be thrown while reading a MIDI file if some types don't meet these requirements.
 
-The type of this property is ```EventTypesCollection```.
+The type of this property is `EventTypesCollection`.
 
 Read the [Custom meta events](https://github.com/melanchall/drymidi/wiki/Custom-meta-events) page to learn more about custom meta events support.
+
+### TextEncoding
+
+Gets or sets an encoding that will be used to read the text of a text-based meta event like _Sequence/Track Name_ or _Lyric_. The default is [`Encoding.ASCII`](https://msdn.microsoft.com/library/system.text.encoding.ascii(v=vs.110).aspx).
+
+The type of this property is [`Encoding`](https://msdn.microsoft.com/library/system.text.encoding(v=vs.110).aspx).
