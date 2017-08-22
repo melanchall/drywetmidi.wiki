@@ -1,7 +1,8 @@
 Length of an object is presented in a MIDI file as some integer values meaning of which is defined by the time division of the file. In practice it can be more useful to operate by length expressed in more understandable format such as hours, minutes and seconds. DryWetMIDI provides following length classes:
 
 * [MetricLength](#metriclength) for hours, minutes, seconds;
-* [MusicalLength](#musicallength) for a fraction of the whole note's length.
+* [MusicalLength](#musicallength) for a fraction of the whole note's length;
+* [MathLength](#mathlength) for a simple mathematical operation on two `ILength` objects: summation or subtraction.
 
 Also there is the `LengthConverter` class that allows to convert length from one representation to another. Note that these conversions require [tempo map](https://github.com/melanchall/drywetmidi/wiki/Tempo-map) of a MIDI file.
 
@@ -91,6 +92,23 @@ public sealed class MusicalLength : ILength
     public static bool operator >(MusicalLength length1, MusicalLength length2) { /*...*/ }
     public static bool operator <=(MusicalLength length1, MusicalLength length2) { /*...*/ }
     public static bool operator >=(MusicalLength length1, MusicalLength length2) { /*...*/ }
+    // ...
+}
+```
+
+## MathLength
+
+Represents a simple mathematical operation on length (addition or subtraction of an arbitrary length) and has following public members:
+
+```csharp
+public sealed class MathLength : ILength
+{
+    // ...
+    public MathLength(ILength length1, ILength length2, MathOperation operation = MathOperation.Sum) { /*...*/ }
+    // ...
+    public ILength Length1 { get; }
+    public ILength Length2 { get; }
+    public MathOperation Operation { get; }
     // ...
 }
 ```
