@@ -2,7 +2,7 @@ All times are presented in a MIDI file as some integer values meaning of which i
 
 * [MetricTime](#metrictime) for hours, minutes, seconds;
 * [MusicalTime](#musicaltime) for bars, beats and/or a fraction of the whole note;
-* [MathTime](#mathtime) for simple mathematical operation on `ITime`: summation or subtraction of `ILength`.
+* [MathTime](#mathtime) for a simple mathematical operation on `ITime`: summation or subtraction of `ILength`.
 
 Also there is the `TimeConverter` class that allows to convert time from one representation to another. Note that these conversions require [tempo map](https://github.com/melanchall/drywetmidi/wiki/Tempo-map) of a MIDI file.
 
