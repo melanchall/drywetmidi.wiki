@@ -1,7 +1,8 @@
 All times are presented in a MIDI file as some integer values meaning of which is defined by the time division of the file. In practice it can be more useful to operate by time expressed in more understandable format such as hours, minutes and seconds. DryWetMIDI provides following time classes:
 
 * [MetricTime](#metrictime) for hours, minutes, seconds;
-* [MusicalTime](#musicaltime) for bars, beats, fraction.
+* [MusicalTime](#musicaltime) for bars, beats and/or a fraction of the whole note;
+* [MathTime](#mathtime) for simple mathematical operation on `ITime`: summation or subtraction of `ILength`.
 
 Also there is the `TimeConverter` class that allows to convert time from one representation to another. Note that these conversions require [tempo map](https://github.com/melanchall/drywetmidi/wiki/Tempo-map) of a MIDI file.
 
@@ -73,7 +74,7 @@ public sealed class MetricTime : ITime, IFormattable
 
 ## MusicalTime
 
-`MusicalTime` represents time in bars, beats, fraction and has following public members:
+`MusicalTime` represents time in bars, beats and/or a fraction of the whole note and has following public members:
 
 ```csharp
 public sealed class MusicalTime : ITime
@@ -101,6 +102,25 @@ public sealed class MusicalTime : ITime
     public static bool operator >(MusicalTime time1, MusicalTime time2) { /*...*/ }
     public static bool operator <=(MusicalTime time1, MusicalTime time2) { /*...*/ }
     public static bool operator >=(MusicalTime time1, MusicalTime time2) { /*...*/ }
+    // ...
+}
+```
+
+## MathTime
+
+Represents a simple mathematical operation on time (addition or subtraction of an arbitrary length) and has following public members:
+
+```csharp
+public sealed class MathTime : ITime
+{
+    // ...
+    public MathTime(ITime time, ILength offset, MathOperation operation = MathOperation.Sum) { /*...*/ }
+    public MathTime(long time, ILength offset, MathOperation operation = MathOperation.Sum) { /*...*/ }
+    // ...
+    public ITime Time { get; }
+    public long MidiTime { get; }
+    public ILength Offset { get; }
+    public MathOperation Operation { get; }
     // ...
 }
 ```
