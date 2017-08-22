@@ -25,10 +25,14 @@ public sealed class Chord : ILengthedObject
     public Chord() { /*...*/ }
     public Chord(IEnumerable<Note> notes) { /*...*/ }
     public Chord(IEnumerable<Note> notes, long time) { /*...*/ }
+    public Chord(params Note[] notes) { /*...*/ }
     // ...
     public NotesCollection Notes { get; }
     public long Time { get; set; }
-    public long Length { get; }
+    public long Length { get; set; }
+    public FourBitNumber Channel { get; set; }
+    public SevenBitNumber Velocity { get; set; }
+    public SevenBitNumber OffVelocity { get; set; }
     // ...
 }
 ```
