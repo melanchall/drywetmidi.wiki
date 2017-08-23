@@ -30,3 +30,4 @@ Visit pages below to learn how to use the DryWetMIDI.
     * [Tempo map](https://github.com/melanchall/drywetmidi/wiki/Tempo-map)
 * [Time](https://github.com/melanchall/drywetmidi/wiki/Time)
 * [Length](https://github.com/melanchall/drywetmidi/wiki/Length)
+* [Pattern](https://github.com/melanchall/drywetmidi/wiki/Pattern)
