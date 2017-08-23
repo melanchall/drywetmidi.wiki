@@ -18,9 +18,6 @@ In the example above the last `Note` method inserts a note with default length a
 
 ```csharp
 var patternBuilder = new PatternBuilder()
-
-    // Set default note length and velocity
-
     .SetNoteLength((MusicalLength)MusicalFraction.Half)
     .SetVelocity((SevenBitNumber)50)
 
@@ -49,4 +46,48 @@ var patternBuilder = new PatternBuilder()
     .Note(IntervalDefinition.Four)         // A2 + 4  (C#3)
     .Note(-IntervalDefinition.One)         // A2 - 1  (G#2)
     .Note(-IntervalDefinition.Twelve * 2)  // A2 - 24 (A0);
+```
+
+Also you can set default octave:
+
+```csharp
+var patternBuilder = new PatternBuilder()
+    .SetOctave(4)
+     
+    // All the following notes will be of 5th octave
+
+    .Note(NoteName.CSharp)
+    .Note(NoteName.G);
+```
+
+Of course you can insert chords which is just a groups of notes starting at the same time, so all the techniques above work for chords too:
+
+```csharp
+var patternBuilder = new PatternBuilder()
+    .SetNoteLength((MusicalLength)MusicalFraction.Half)
+    .SetVelocity((SevenBitNumber)50)
+
+    .Chord(new[] { NoteDefinition.Get(NoteName.A, 5),
+                   NoteDefinition.Get(NoteName.A, 6) })
+    .Chord(new[] { -IntervalDefinition.Two,
+                   IntervalDefinition.Four },
+           OctaveDefinition.Get(5).FSharp);
+```
+
+The last `Chord` method in the code above also takes a root note for it to know what notes should be produced by the passed intervals. The root note also will be a part of the chord.
+
+Once you've finished building a composition call the `Build` method which returns an instance of the `Pattern` class/ Pattern contains all the actions made with the builder and can be exported to a file or track chunk:
+
+```csharp
+Pattern pattern = patternBuilder.Build();
+
+MidiFile midiFile = pattern.ToFile(TempoMap.Default);
+```
+
+You can also insert a pattern working with `PatternBuilder`:
+
+```csharp
+var patternBuilder = new PatternBuilder()
+    .Pattern(pattern1)
+    .Pattern(pattern2);
 ```
