@@ -19,19 +19,3 @@ public abstract class MidiEvent
     // ...
 }
 ```
-
-All event classes provide three methods for equality comparison:
-
-```csharp
-// Standard method.
-public override bool Equals(object obj)
-
-// Additional Equals method with parameter of specific event type.
-// For any derived class this parameter has the type of containing class.
-public bool Equals(MidiEvent midiEvent)
-
-// Method to perform equality comparison where the second parameter
-// tells whether or not to take delta-time into an account. For any
-// derived class the first parameter has the type of containing class.
-public bool Equals(MidiEvent midiEvent, bool respectDeltaTime)
-```
