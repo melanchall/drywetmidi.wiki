@@ -67,14 +67,32 @@ var patternBuilder = new PatternBuilder()
     .SetNoteLength((MusicalLength)MusicalFraction.Half)
     .SetVelocity((SevenBitNumber)50)
 
+    // Insert a chord of A5 and A6
     .Chord(new[] { NoteDefinition.Get(NoteName.A, 5),
                    NoteDefinition.Get(NoteName.A, 6) })
+
+    // Insert a chord of E5, F#5 and A#5
     .Chord(new[] { -IntervalDefinition.Two,
                    IntervalDefinition.Four },
            OctaveDefinition.Get(5).FSharp);
 ```
 
 The last `Chord` method in the code above also takes a root note for it to know what notes should be produced by the passed intervals. The root note also will be a part of the chord.
+
+Both `Note` and `Chord` methods insert an object at the current time that can be changed:
+
+```csharp
+var patternBuilder = new PatternBuilder()
+
+    // Add a pause of 1 minute and 30 seconds
+    .StepForward(new MetricLength(0, 1, 30))
+
+    // Now a note will be inserted at time of 1 minute and 30 seconds
+    .Note(NoteName.G)
+
+    // Jump to time of 2 bars
+    .MoveToTime(new MusicalTime(2, 0));
+```
 
 Once you've finished building a composition call the `Build` method which returns an instance of the `Pattern` class/ Pattern contains all the actions made with the builder and can be exported to a file or track chunk:
 
