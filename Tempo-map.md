@@ -59,10 +59,22 @@ public sealed class Tempo
     public long MicrosecondsPerQuarterNote { get; }
     public long BeatsPerMinute { get; }
     // ...
+    public static Tempo FromMillisecondsPerQuarterNote(long millisecondsPerQuarterNote) { /*...*/ }
+    public static Tempo FromBeatsPerMinute(int beatsPerMinute) { /*...*/ }
+    // ...
 }
 ```
 
 Please read [general information about events managers](https://github.com/melanchall/drywetmidi/wiki/Events-managers) prior to use `TempoMapManager`.
+
+You can also manage new tempo map:
+
+```csharp
+using (var tempoMapManager = new TempoMapManager())
+{
+    // ...
+}
+```
 
 There is another way to get an instance of the `TempoMapManager` – through the `ManageTempoMap` extension method:
 
@@ -77,4 +89,17 @@ This method and another useful ones are placed in `TempoMapManagingUtilities`. F
 
 ```csharp
 TempoMap tempoMap = midiFile.GetTempoMap();
+```
+
+Also you can replace the entire tempo map of a MIDI file using `ReplaceTempoMap` method:
+
+```csharp
+midiFile.ReplaceTempoMap(TempoMap.Create(Tempo.FromBeatsPerMinute(140)));
+```
+
+As you can see you can obtain a simple tempo map via static methods of the `TempoMap` class:
+
+```csharp
+public static TempoMap Create(Tempo tempo, TimeSignature timeSignature) { /*...*/ }
+public static TempoMap Create(Tempo tempo) { /*...*/ }
 ```
