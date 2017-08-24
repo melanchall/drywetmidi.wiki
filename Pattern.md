@@ -4,13 +4,11 @@ DryWetMIDI provides a way to create a MIDI file in more "musical" manner. The ke
 var patternBuilder = new PatternBuilder()
 
     // Insert the A4 note with length of 5/17 and velocity of 68
-
     .Note(OctaveDefinition.Get(4).A,
           new MusicalLength(new Fraction(5, 17)),
           (SevenBitNumber)68)
 
     // Insert the G#3 note with default length and velocity
-
     .Note(OctaveDefinition.Get(3).GSharp);
 ```
 
@@ -22,7 +20,6 @@ var patternBuilder = new PatternBuilder()
     .SetVelocity((SevenBitNumber)50)
 
     // All the following notes will have half length and velocity of 50
-
     .Note(OctaveDefinition.Get(4).A)
     .Note(NoteDefinition.Get(NoteName.B, 1))
     .Note(-IntervalDefinition.Two)
@@ -30,7 +27,6 @@ var patternBuilder = new PatternBuilder()
     .SetNoteLength((MusicalLength)MusicalFraction.Quarter)
 
     // All the following notes will have quarter length
-
     .Note(OctaveDefinition.Get(2).A);
 ```
 
@@ -41,7 +37,6 @@ var patternBuilder = new PatternBuilder()
     .SetRootNote(NoteDefinition.Get(NoteName.A, 2))
 
     // All the following intervals will be calculated relative to the A2
-
     .Note(IntervalDefinition.One)          // A2 + 1  (A#2)
     .Note(IntervalDefinition.Four)         // A2 + 4  (C#3)
     .Note(-IntervalDefinition.One)         // A2 - 1  (G#2)
@@ -55,7 +50,6 @@ var patternBuilder = new PatternBuilder()
     .SetOctave(4)
      
     // All the following notes will be of 5th octave
-
     .Note(NoteName.CSharp)
     .Note(NoteName.G);
 ```
@@ -91,8 +85,59 @@ var patternBuilder = new PatternBuilder()
     .Note(NoteName.G)
 
     // Jump to time of 2 bars
-    .MoveToTime(new MusicalTime(2, 0));
+    .MoveToTime(new MusicalTime(2, 0))
+
+    // Step back by quarter note length
+    .StepBack((MusicalLength)MusicalFraction.Quarter)
+
+    // Now a note will be inserted at time of 2 bars minus
+    // quarter note length
+    .Note(NoteName.A)
+    .Note(NoteName.CSharp)
+
+    // Step back by default step
+    StepBack();
 ```
+
+If you call `StepForward` or `StepBack` without an argument the default step size will be used. It is quarter note length by default but it can be changed:
+
+```csharp
+var patternBuilder = new PatternBuilder()
+
+    // Set default step to 2 minutes
+    .SetStep(new MetricLength(0, 2, 0))
+
+    // Step forward by two minutes
+    .StepForward()
+
+    // Step back by two minutes
+    .StepBack();
+```
+
+Every call of `Note` and `Chord` moves the current time by the length of inserted object. You can return to the previous current time using `MoveToPreviousTime` method.
+
+Another feature of the pattern building is anchoring of the current time:
+
+```csharp
+var patternBuilder = new PatternBuilder()
+
+    // Add a pause of 1 minute and 30 seconds
+    .StepForward(new MetricLength(0, 1, 30))
+
+    // Save the current time
+    .Anchor()
+
+    // Save the current time attaching some key
+    .Anchor("Label 1");
+```
+
+Key of an anchor is an arbitrary `object`. But anchors are useless without ability to jump to them. There are following methods for moving to anchors:
+
+* `MoveToFirstAnchor` that changes the current time to the time of first added anchor;
+* `MoveToLastAnchor` that changes the current time to the time of last added anchor;
+* `MoveToNthAnchor` that changes the current time to the time of n-th anchor.
+
+If you use overloads without a key all anchors (keyed and unkeyed) will be taken into consideration to jump to specific one.
 
 Once you've finished building a composition call the `Build` method which returns an instance of the `Pattern` class/ Pattern contains all the actions made with the builder and can be exported to a file or track chunk:
 
