@@ -5,7 +5,7 @@ var patternBuilder = new PatternBuilder()
 
     // Insert the A4 note with length of 5/17 and velocity of 68
     .Note(OctaveDefinition.Get(4).A,
-          new MusicalLength(new Fraction(5, 17)),
+          new MusicalTimeSpan(5, 17),
           (SevenBitNumber)68)
 
     // Insert the G#3 note with default length and velocity
@@ -16,7 +16,7 @@ In the example above the last `Note` method inserts a note with default length a
 
 ```csharp
 var patternBuilder = new PatternBuilder()
-    .SetNoteLength((MusicalLength)MusicalFraction.Half)
+    .SetNoteLength(MusicalTimeSpan.Half)
     .SetVelocity((SevenBitNumber)50)
 
     // All the following notes will have half length and velocity of 50
@@ -24,7 +24,7 @@ var patternBuilder = new PatternBuilder()
     .Note(NoteDefinition.Get(NoteName.B, 1))
     .Note(-IntervalDefinition.Two)
 
-    .SetNoteLength((MusicalLength)MusicalFraction.Quarter)
+    .SetNoteLength(MusicalTimeSpan.Quarter)
 
     // All the following notes will have quarter length
     .Note(OctaveDefinition.Get(2).A);
@@ -58,7 +58,7 @@ Of course you can insert chords which is just a groups of notes starting at the 
 
 ```csharp
 var patternBuilder = new PatternBuilder()
-    .SetNoteLength((MusicalLength)MusicalFraction.Half)
+    .SetNoteLength(MusicalTimeSpan.Half)
     .SetVelocity((SevenBitNumber)50)
 
     // Insert a chord of A5 and A6
@@ -79,16 +79,16 @@ Both `Note` and `Chord` methods insert an object at the current time that can be
 var patternBuilder = new PatternBuilder()
 
     // Add a pause of 1 minute and 30 seconds
-    .StepForward(new MetricLength(0, 1, 30))
+    .StepForward(new MetricTimeSpan(0, 1, 30))
 
     // Now a note will be inserted at time of 1 minute and 30 seconds
     .Note(NoteName.G)
 
     // Jump to time of 2 bars
-    .MoveToTime(new MusicalTime(2, 0))
+    .MoveToTime(new BarBeatTimeSpan(2, 0))
 
     // Step back by quarter note length
-    .StepBack((MusicalLength)MusicalFraction.Quarter)
+    .StepBack(MusicalTimeSpan.Quarter)
 
     // Now a note will be inserted at time of 2 bars minus
     // quarter note length
@@ -105,7 +105,7 @@ If you call `StepForward` or `StepBack` without an argument the default step siz
 var patternBuilder = new PatternBuilder()
 
     // Set default step to 2 minutes
-    .SetStep(new MetricLength(0, 2, 0))
+    .SetStep(new MetricTimeSpan(0, 2, 0))
 
     // Step forward by two minutes
     .StepForward()
@@ -122,7 +122,7 @@ Another feature of the pattern building is anchoring of the current time:
 var patternBuilder = new PatternBuilder()
 
     // Add a pause of 1 minute and 30 seconds
-    .StepForward(new MetricLength(0, 1, 30))
+    .StepForward(new MetricTimeSpan(0, 1, 30))
 
     // Save the current time
     .Anchor()
