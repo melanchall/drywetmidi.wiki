@@ -139,7 +139,7 @@ Key of an anchor is an arbitrary `object`. But anchors are useless without abili
 
 If you use overloads without a key all anchors (keyed and unkeyed) will be taken into consideration to jump to specific one.
 
-Once you've finished building a composition call the `Build` method which returns an instance of the `Pattern` class/ Pattern contains all the actions made with the builder and can be exported to a file or track chunk:
+Once you've finished building a composition call the `Build` method which returns an instance of the `Pattern` class. Pattern contains all the actions made with the builder and can be exported to a file or track chunk:
 
 ```csharp
 Pattern pattern = patternBuilder.Build();
