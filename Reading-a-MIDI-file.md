@@ -16,7 +16,7 @@ Name | Type | Description
 ---- | ---- | -----------
 filePath | [string](https://msdn.microsoft.com/library/system.string(v=vs.110).aspx) | Path to the file to read.
 stream | [Stream](https://msdn.microsoft.com/library/system.io.stream(v=vs.110).aspx) | Stream to read file from. Stream must be readable, seekable and be able to provide its position and length via [Stream.Position](https://msdn.microsoft.com/library/system.io.stream.position(v=vs.110).aspx) and [Stream.Length](https://msdn.microsoft.com/library/system.io.stream.length(v=vs.110).aspx) properties.
-settings | [[ReadingSettings|Reading-settings]] | Settings according to which the file must be read. You can pass `null` to this parameter to use default readings settings.
+settings | [[ReadingSettings\|Reading-settings]] | Settings according to which the file must be read. You can pass `null` to this parameter to use default readings settings.
 
 ### Return value
 
