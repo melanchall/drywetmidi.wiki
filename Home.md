@@ -3,7 +3,7 @@ Visit pages below to learn how to use the DryWetMIDI.
 ------------------
 
 ### Reading
-* [Reading a MIDI file](Reading-a-MIDI-file.md)
+* [Reading a MIDI file](https://github.com/melanchall/drymidi/wiki/Reading-a-MIDI-file)
 * [Reading settings](https://github.com/melanchall/drymidi/wiki/Reading-settings)
 -----------
 ### Writing
