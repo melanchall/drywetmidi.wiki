@@ -5,7 +5,7 @@ System exclusive (sysex) event is used to specify a MIDI system exclusive messag
 
 The class diagram below shows system exclusive event types in the DryWetMIDI:
 
-![SysEx events class diagram](https://github.com/melanchall/drywetmidi/blob/develop/Images/ClassDiagrams/SysExEventsClassDiagram.png)
+[[/Images/ClassDiagrams/SysExEventsClassDiagram.png|SysEx event classes diagram]]
 
 ```SysExEvent``` is the base class which represents system exclusive event.
 

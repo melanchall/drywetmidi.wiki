@@ -22,7 +22,7 @@ Meta events represent non-MIDI data useful for the MIDI format. MIDI file can co
 
 The class diagram below shows meta event types in the DryWetMIDI:
 
-![Meta events class diagram](https://github.com/melanchall/drywetmidi/blob/develop/Images/ClassDiagrams/MetaEventsClassDiagram.png)
+[[/Images/ClassDiagrams/MetaEventsClassDiagram.png|Meta event classes diagram]]
 
 ```MetaEvent``` is the base class which represents meta event.
 
