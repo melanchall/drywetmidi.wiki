@@ -273,7 +273,7 @@ public sealed class MidiTimeSpan : ITimeSpan
 }
 ```
 
-## MathTimeSpan
+## Arithmetic operations
 
 `ITimeSpan` interface has several methods to perform arithmetic operations on time spans. For example, to add metric length to metric time you can write:
 
