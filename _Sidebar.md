@@ -27,6 +27,6 @@
 * [[Time and length|Time-and-length]]
 * [[Pattern|Pattern]]
 * [[Tools|Tools]]
-    * [[Notes/chords splitter|Notes-chords-splitters]]
+    * [[Notes and chords splitter|Notes-and-chords-splitter]]
     * [[Quantizer|Quantizer]]
     * [[Randomizer|Randomizer]]
