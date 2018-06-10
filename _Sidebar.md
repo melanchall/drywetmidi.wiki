@@ -26,3 +26,7 @@
     * [[Tempo map|Tempo-map]]
 * [[Time and length|Time-and-length]]
 * [[Pattern|Pattern]]
+* [[Tools|Tools]]
+    * [[Notes/chords splitter|Notes-chords-splitters]]
+    * [[Quantizer|Quantizer]]
+    * [[Randomizer|Randomizer]]
