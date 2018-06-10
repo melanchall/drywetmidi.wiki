@@ -23,7 +23,7 @@ filePath | [string](https://msdn.microsoft.com/library/system.string(v=vs.110).a
 stream | [Stream]((https://msdn.microsoft.com/library/system.io.stream(v=vs.110).aspx)) | Stream to write file's data to. Stream must support writing.
 overwriteFile | [bool](https://msdn.microsoft.com/library/system.boolean.aspx) | If true and file specified by *filePath* already exists it will be overwritten; if false and the file exists exception will be thrown.
 format | MidiFileFormat | MIDI file format to write in.
-settings | [[WritingSettings|Writing-settings]] | Settings according to which the file must be written.
+settings | [[WritingSettings\|Writing-settings]] | Settings according to which the file must be written.
 
 ### Exceptions
 
