@@ -24,7 +24,7 @@ The class diagram below shows meta event types in the DryWetMIDI:
 
 [[/Images/ClassDiagrams/MetaEventsClassDiagram.png|Meta event classes diagram]]
 
-```MetaEvent``` is the base class which represents meta event.
+`MetaEvent` is the base class which represents meta event.
 
 ```csharp
 public abstract class MetaEvent : MidiEvent
@@ -37,9 +37,9 @@ public abstract class MetaEvent : MidiEvent
 }
 ```
 
-This class has three protected abstract methods which must be implemented by any non-abstract class derived from ```MetaEvent```. These methods need to be correctly implemented when you create your custom meta events. Visit [Custom meta events](https://github.com/melanchall/drywetmidi/wiki/Custom-meta-events) page to learn more.
+This class has three protected abstract methods which must be implemented by any non-abstract class derived from `MetaEvent`. These methods need to be correctly implemented when you create your custom meta events. Visit [[Custom meta events|Custom-meta-events]] page to learn more.
 
-Some meta events are based on ```BaseTextEvent``` that provides ```Text``` property.
+Some meta events are based on `BaseTextEvent` that provides `Text` property.
 
 ```csharp
 public abstract class BaseTextEvent : MetaEvent
@@ -68,7 +68,7 @@ public sealed class ChannelPrefixEvent : MetaEvent
 
 ### End of Track
 
-```EndOfTrackEvent``` class is internal and cannot be created by user of the DryWetMIDI.
+`EndOfTrackEvent` class is internal and cannot be created by user of the DryWetMIDI.
 
 ### Key Signature
 

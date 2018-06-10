@@ -1,4 +1,4 @@
-To read a MIDI file you have to use ```Read``` static method of the ```MidiFile``` class
+To read a MIDI file you have to use `Read` static method of the `MidiFile` class
 
 ```csharp
 public static MidiFile Read(string filePath, ReadingSettings settings = null)
@@ -16,7 +16,7 @@ Name | Type | Description
 ---- | ---- | -----------
 filePath | [string](https://msdn.microsoft.com/library/system.string(v=vs.110).aspx) | Path to the file to read.
 stream | [Stream](https://msdn.microsoft.com/library/system.io.stream(v=vs.110).aspx) | Stream to read file from. Stream must be readable, seekable and be able to provide its position and length via [Stream.Position](https://msdn.microsoft.com/library/system.io.stream.position(v=vs.110).aspx) and [Stream.Length](https://msdn.microsoft.com/library/system.io.stream.length(v=vs.110).aspx) properties.
-settings | [ReadingSettings](https://github.com/melanchall/drymidi/wiki/Reading-settings) | Settings according to which the file must be read. You can pass ```null``` to this parameter to use default readings settings.
+settings | [[ReadingSettings|Reading-settings]] | Settings according to which the file must be read. You can pass `null` to this parameter to use default readings settings.
 
 ### Return value
 
@@ -51,6 +51,6 @@ MissedEndOfTrackEventException | Track chunk doesn't end with *End Of Track* eve
 Once you've read the file you can manage its content via `Chunks` property. It may contain instances of following types:
 * `TrackChunk`;
 * `UnknownChunk`;
-* any of the types passed to `CustomChunksTypes` property of the `ReadingSettings` was used to read the file (read the [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunks) page to learn more about custom chunks support). Visit [Chunks](https://github.com/melanchall/drywetmidi/wiki/Chunks) page to learn more.
+* any of the types passed to `CustomChunksTypes` property of the `ReadingSettings` was used to read the file (read the [[Custom chunks|Custom-chunks]] page to learn more about custom chunks support). Visit [[Chunks|Chunks]] page to learn more.
 
-Along with low level data managing mentioned above you can use high-level objects like `TimedEvent`, `Note` and `Chord` and also different time and length classes, for example, `MusicalLength` or `MetricTime`. Read the **High-level data managing** section of the Wiki to learn more.
+Along with low level data managing mentioned above you can use high-level objects like `TimedEvent`, `Note` and `Chord` and also different time and length representation classes, for example, `MusicalTimeSpan` or `MetricTimeSpan`. Read the **High-level data managing** section of the Wiki to learn more.

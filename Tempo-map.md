@@ -8,7 +8,7 @@ using (var tempoMapManager = new TempoMapManager(midiFile.TimeDivision,
     TempoMap tempoMap = tempoMapManager.TempoMap;
 
     Tempo tempoAt123 = tempoMap.TempoLine.AtTime(123);
-    tempoMapManager.SetTempo(new MetricTime(0, 0, 20),
+    tempoMapManager.SetTempo(new MetricTimeSpan(0, 0, 20),
                              new Tempo(400000));
 
     tempoMapManager.ClearTimeSignature(456);
@@ -65,7 +65,7 @@ public sealed class Tempo
 }
 ```
 
-Please read [general information about events managers](https://github.com/melanchall/drywetmidi/wiki/Events-managers) prior to use `TempoMapManager`.
+Please read [[general information about events managers|Events-managers]] prior to use `TempoMapManager`.
 
 You can also manage new tempo map:
 

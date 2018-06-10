@@ -19,13 +19,13 @@ public sealed class Change
 }
 ```
 
-Now we are going to implement a custom chunk. Custom chunk class must be derived from the ```MidiChunk``` and must implement three abstract protected methods:
+Now we are going to implement a custom chunk. Custom chunk class must be derived from the `MidiChunk` and must implement three abstract protected methods:
 
-* ```ReadContent```;
-* ```WriteContent```;
-* ```GetContentSize```.
+* `ReadContent`;
+* `WriteContent`;
+* `GetContentSize`.
 
-Also the class must have parameterless constructor which calls constructor of the base class (```MidiChunk```) passing chunk's ID to it. ID is a 4-character string which is *Hstr* for our chunk. The class will look like this:
+Also the class must have parameterless constructor which calls constructor of the base class (`MidiChunk`) passing chunk's ID to it. ID is a 4-character string which is *Hstr* for our chunk. The class will look like this:
 
 ```csharp
 public sealed class HistoryChunk : MidiChunk
@@ -69,9 +69,9 @@ Before we will start to implement three methods mentioned above we need to deter
 * VLQ number for size of bytes array representing comment;
 * bytes which represent comment.
 
-To store comments we will use ```Encoding.Unicode```.
+To store comments we will use `Encoding.Unicode`.
 
-Let's implement the ```ReadContent``` method:
+Let's implement the `ReadContent` method:
 
 ```csharp
 protected override void ReadContent(MidiReader reader, ReadingSettings settings, uint size)
@@ -103,7 +103,7 @@ protected override void ReadContent(MidiReader reader, ReadingSettings settings,
 
 It is highly recommended that count of the bytes were read by this method will be equal to the value passed to *size* parameter.
 
-To be able to write the chunk we need to implement ```WriteContent``` method:
+To be able to write the chunk we need to implement `WriteContent` method:
 
 ```csharp
 protected override void WriteContent(MidiWriter writer, WritingSettings settings)
@@ -137,7 +137,7 @@ protected override void WriteContent(MidiWriter writer, WritingSettings settings
 }
 ```
 
-Every chunk starts with ID and its size. DryWetMIDI calls ```GetContentSize``` method of the ```Chunk``` to write its return value as chunk's size. You must calculate real size of the chunk's content in order to programs which will be read a MIDI file with your custom chunk will be able to skip it by advancing position of the reader on this size. Let's implement ```GetContentSize```:
+Every chunk starts with ID and its size. DryWetMIDI calls `GetContentSize` method of the `Chunk` to write its return value as chunk's size. You must calculate real size of the chunk's content in order to programs which will be read a MIDI file with your custom chunk will be able to skip it by advancing position of the reader on this size. Let's implement `GetContentSize`:
 
 ```csharp
 protected override uint GetContentSize(WritingSettings settings)

@@ -3,30 +3,30 @@ Visit pages below to learn how to use the DryWetMIDI.
 ------------------
 
 ### Reading
-* [Reading a MIDI file](https://github.com/melanchall/drymidi/wiki/Reading-a-MIDI-file)
-* [Reading settings](https://github.com/melanchall/drymidi/wiki/Reading-settings)
+* [[Reading a MIDI file|Reading-a-MIDI-file]]
+* [[Reading settings|Reading-settings]]
 -----------
 ### Writing
-* [Writing a MIDI file](https://github.com/melanchall/drymidi/wiki/Writing-a-MIDI-file)
-* [Writing settings](https://github.com/melanchall/drymidi/wiki/Writing-settings)
+* [[Writing a MIDI file|Writing-a-MIDI-file]]
+* [[Writing settings|Writing-settings]]
 -----------
 ### File structure
-* [File](https://github.com/melanchall/drywetmidi/wiki/MidiFile)
-* [Chunks](https://github.com/melanchall/drywetmidi/wiki/Chunks)
-* [Events](https://github.com/melanchall/drywetmidi/wiki/Events)
-    * [Channel events](https://github.com/melanchall/drywetmidi/wiki/Channel-events)
-    * [Meta events](https://github.com/melanchall/drywetmidi/wiki/Meta-events)
-    * [Sysex events](https://github.com/melanchall/drywetmidi/wiki/Sysex-events)
+* [[File|MidiFile]]
+* [[Chunks|Chunks]]
+* [[Events|Events]]
+    * [[Channel events|Channel-events]]
+    * [[Meta events|Meta-events]]
+    * [[Sysex events|Sysex-events]]
 -----------
 ### Custom data structures
-* [Custom chunks](https://github.com/melanchall/drymidi/wiki/Custom-chunks)
-* [Custom meta events](https://github.com/melanchall/drymidi/wiki/Custom-meta-events)
+* [[Custom chunks|Custom-chunks]]
+* [[Custom meta events|Custom-meta-events]]
 -----------
 ### High-level data managing
-* [Events managers](https://github.com/melanchall/drywetmidi/wiki/Events-managers)
-    * [Events absolute time](https://github.com/melanchall/drywetmidi/wiki/Events-absolute-time)
-    * [Notes](https://github.com/melanchall/drywetmidi/wiki/Notes)
-    * [Chords](https://github.com/melanchall/drywetmidi/wiki/Chords)
-    * [Tempo map](https://github.com/melanchall/drywetmidi/wiki/Tempo-map)
-* [Time and length](https://github.com/melanchall/drywetmidi/wiki/Time-and-length)
-* [Pattern](https://github.com/melanchall/drywetmidi/wiki/Pattern)
+* [[Events managers|Events-managers]]
+    * [[Events absolute time|Events-absolute-time]]
+    * [[Notes|Notes]]
+    * [[Chords|Chords]]
+    * [[Tempo map|Tempo-map]]
+* [[Time and length|Time-and-length]]
+* [[Pattern|Pattern]]

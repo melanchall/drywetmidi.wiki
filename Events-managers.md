@@ -1,9 +1,9 @@
 DryWetMIDI provides set of classes that help manage MIDI objects:
 
-* [TimedEventsManager](https://github.com/melanchall/drywetmidi/wiki/Events-absolute-time) to manage MIDI events by absolute time;
-* [NotesManager](https://github.com/melanchall/drywetmidi/wiki/Notes) to manage notes of a MIDI file;
-* [ChordsManager](https://github.com/melanchall/drywetmidi/wiki/Chords) to manage chords of a MIDI file;
-* [TempoMapManager](https://github.com/melanchall/drywetmidi/wiki/Tempo-map) to manage tempo map of a MIDI file.
+* [[TimedEventsManager|Events-absolute-time]] to manage MIDI events by absolute time;
+* [[NotesManager|Notes]] to manage notes of a MIDI file;
+* [[ChordsManager|Chords]] to manage chords of a MIDI file;
+* [[TempoMapManager|Tempo-map]] to manage tempo map of a MIDI file.
 
 There are some importants things you should remember when working with all these events managers.
 

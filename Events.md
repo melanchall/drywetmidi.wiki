@@ -1,7 +1,7 @@
 MIDI data is stored in a MIDI file as *events*. Events are placed inside track chunks and can be of three types:
-* [Channel events](https://github.com/melanchall/drywetmidi/wiki/Channel-events)
-* [Meta events](https://github.com/melanchall/drywetmidi/wiki/Meta-events)
-* [System exclusive events](https://github.com/melanchall/drywetmidi/wiki/Sysex-events)
+* [[Channel events|Channel-events]]
+* [[Meta events|Meta-events]]
+* [[System exclusive events|Sysex-events]]
 
 Image below shows the class diagram of event types in the DryWetMIDI:
 

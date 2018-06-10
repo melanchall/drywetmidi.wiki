@@ -18,7 +18,7 @@ public interface ITimeSpan
 }
 ```
 
-To convert time span between different representations you should use `TimeConverter` or `LengthConverter` classes (these conversions require [tempo map](https://github.com/melanchall/drywetmidi/wiki/Tempo-map) of a MIDI file):
+To convert time span between different representations you should use `TimeConverter` or `LengthConverter` classes (these conversions require [[tempo map|Tempo-map]] of a MIDI file):
 
 ```csharp
 // Tempo map is needed in order to perform time span conversions
@@ -81,9 +81,9 @@ long ticksFromMetricLength = LengthConverter.ConvertFrom(metricLength, time, tem
 ```csharp
 TempoMap tempoMap = midiFile.GetTempoMap();
 
-long midiTime = TimeConverter.ConvertFrom(new MetricTime(0, 1, 20), tempoMap);
-MetricTime metricTime = TimeConverter.ConvertTo<MetricTime>(midiTime, tempoMap);
-MusicalTime musicalTime = TimeConverter.ConvertTo<MusicalTime>(metricTime, tempoMap);
+long midiTime = TimeConverter.ConvertFrom(new MetricTimeSpan(0, 1, 20), tempoMap);
+MetricTimeSpan metricTime = TimeConverter.ConvertTo<MetricTimeSpan>(midiTime, tempoMap);
+MusicalTimeSpan musicalTime = TimeConverter.ConvertTo<MusicalTimeSpan>(metricTime, tempoMap);
 ```
 
 You could notice that `LengthConverter`'s methods take a time. In general case MIDI file has changes of the tempo and time signature. Thus the same long value can represent different amount of seconds, for example, depending on the time of an object with length of this value. The methods above can take time either as `long` or as `ITimeSpan`.

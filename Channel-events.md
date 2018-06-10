@@ -12,7 +12,7 @@ The class diagram below shows channel event types in the DryWetMIDI:
 
 [[/Images/ClassDiagrams/ChannelEventsClassDiagram.png|Channel event classes diagram]]
 
-```ChannelEvent``` is the base class which represents channel event.
+`ChannelEvent` is the base class which represents channel event.
 
 ```csharp
 public abstract class ChannelEvent : MidiEvent
@@ -23,9 +23,9 @@ public abstract class ChannelEvent : MidiEvent
 }
 ```
 
-This class has the ```Channel``` property of the ```FourBitNumber``` type. ```FourBitNumber``` is the structure that represents integer number from 0 to 15. Many of the channel event classes use also ```SevenBitNumber``` data type which is the structure that represents integer number from 0 to 127.
+This class has the `Channel` property of the `FourBitNumber` type. `FourBitNumber` is the structure that represents integer number from 0 to 15. Many of the channel event classes use also `SevenBitNumber` data type which is the structure that represents integer number from 0 to 127.
 
-```FourBitNumber``` and ```SevenBitNumber``` are data types that represent valid ranges for some properties of MIDI events. DryWetMIDI uses value validation on data type level via casting user values to specific types rather than checking on out-of-range in all the event classes property setters. These types have explicit operators to cast standard .NET integer numbers to them and implicit operators to cast to [```byte```](https://msdn.microsoft.com/library/system.byte(v=vs.110).aspx).
+`FourBitNumber` and `SevenBitNumber` are data types that represent valid ranges for some properties of MIDI events. DryWetMIDI uses value validation on data type level via casting user values to specific types rather than checking on out-of-range in all the event classes property setters. These types have explicit operators to cast standard .NET integer numbers to them and implicit operators to cast to [`byte`](https://msdn.microsoft.com/library/system.byte(v=vs.110).aspx).
 
 `NoteEvent` is the base class for Note On and Note Off events:
 

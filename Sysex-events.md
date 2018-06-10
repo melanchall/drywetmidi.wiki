@@ -7,7 +7,7 @@ The class diagram below shows system exclusive event types in the DryWetMIDI:
 
 [[/Images/ClassDiagrams/SysExEventsClassDiagram.png|SysEx event classes diagram]]
 
-```SysExEvent``` is the base class which represents system exclusive event.
+`SysExEvent` is the base class which represents system exclusive event.
 
 ```csharp
 public abstract class SysExEvent : MidiEvent
@@ -19,7 +19,7 @@ public abstract class SysExEvent : MidiEvent
 }
 ```
 
-This class has the ```Data``` property that holds an event's data and the ```Completed``` property which indicates whether or not an event is completed. Completed sysex event has the last byte of its data set to 0xF7. Some synthesizer manufacturers specify that their system exclusive messages are to be transmitted as little packets. Each packet is only part of an entire syntactical sysex message and such packets will have ```Completed``` set to false.
+This class has the `Data` property that holds an event's data and the `Completed` property which indicates whether or not an event is completed. Completed sysex event has the last byte of its data set to 0xF7. Some synthesizer manufacturers specify that their system exclusive messages are to be transmitted as little packets. Each packet is only part of an entire syntactical sysex message and such packets will have `Completed` set to false.
 
 Sysex event can start with 0xF0 for normal sysex event and with 0xF7 for "escape" sysex event.
 
