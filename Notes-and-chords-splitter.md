@@ -1,4 +1,4 @@
-Notes or chords can be easily splitted using following classes:
+With DryWetMIDI notes or chords can be easily splitted using following classes:
 * `NotesSplitter`
 * `ChordsSplitter`
 
@@ -52,3 +52,19 @@ This method splits each object by the specified grid. Objects will be splitted i
 The image below illustrates splitting notes and chord by the same grid:
 
 [[/Images/LengthedObjectsSplitter/SplitByGrid.png|Split by grid]]
+
+### Note.Split and Chord.Split
+
+Note or chord can also be splitted by the specified time into two parts without using `NotesSplitter` and `ChordsSplitter`. `Note` class has the method:
+
+```csharp
+SplittedLengthedObject<Note> Split(long time)
+```
+
+and `Chord` class has the method:
+
+```csharp
+SplittedLengthedObject<Chord> Split(long time)
+```
+
+`SplittedLengthedObject<TObject>` holds left and right parts of the object was splitted. If _time_ is less than start time of an object, the left part will be `null`. If _time_ is greater than end time of an object, the right part will be `null`.
