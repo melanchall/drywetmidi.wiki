@@ -126,6 +126,15 @@ var midiFileDuration = midiFile.GetTimedEvents()
                               ?? new MetricTimeSpan();
 ```
 
+Both `TimeAs` and `LengthAs` methods have non-generic versions where the desired type of result should be passed as an argument of the `TimeSpanType` type. `TimeSpanType` enum has following values:
+
+Value | Description
+----- | -----------
+`Metric` | Result will be of the `MetricTimeSpan` type.
+`Musical` | Result will be of the `MusicalTimeSpan` type.
+`BarBeat` | Result will be of the `BarBeatTimeSpan` type.
+`Midi` | Result will be of the `MidiTimeSpan` type.
+
 ## MetricTimeSpan
 
 `MetricTimeSpan` represents time span in hours, minutes, seconds and has following public members:
