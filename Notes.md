@@ -15,30 +15,16 @@ using (var notesManager = new NotesManager(trackChunk.Events))
 }
 ```
 
-`Note` has following public members:
+`Note` has following properties:
 
-```csharp
-public sealed class Note : ILengthedObject
-{
-    // ...
-    public Note(NoteName noteName, int octave) { /*...*/ }
-    public Note(NoteName noteName, int octave, long length) { /*...*/ }
-    public Note(NoteName noteName, int octave, long length, long time) { /*...*/ }
-    public Note(SevenBitNumber noteNumber) { /*...*/ }
-    public Note(SevenBitNumber noteNumber, long length) { /*...*/ }
-    public Note(SevenBitNumber noteNumber, long length, long time) { /*...*/ }
-    // ...
-    public long Time { get; set; }
-    public long Length { get; set; }
-    public SevenBitNumber NoteNumber { get; set; }
-    public SevenBitNumber Velocity { get; set; }
-    public SevenBitNumber OffVelocity { get; set; }
-    public FourBitNumber Channel { get; set; }
-    public NoteName NoteName { get; }
-    public int Octave { get; }
-    // ...
-}
-```
+* `Time`
+* `Length`
+* `NoteNumber`
+* `Velocity`
+* `OffVelocity`
+* `Channel`
+* `NoteName`
+* `Octave`
 
 Please read [[general information about events managers|Events-managers]] prior to use `NotesManager`.
 
@@ -65,3 +51,50 @@ As you can see there is another way to get an instance of the `NotesManager` –
 ```csharp
 IEnumerable<Note> notes = midiFile.GetNotes();
 ```
+
+### Special utilities
+
+There are several special utility methods that can be useful in real work with notes.
+
+#### `GetTimedEventsAndNotes`
+
+```csharp
+IEnumerable<ITimedObject> GetTimedEventsAndNotes(this IEnumerable<TimedEvent> timedEvents)
+```
+
+The `GetTimedEventsAndNotes` is an extension method for `IEnumerable<TimedEvent>` placed in `GetTimedEventsAndNotesUtilities` class. This method iterates through the collection of `TimedEvent` returning `Note` for Note On / Note Off event pairs and original `TimedEvent` for all other events. The image below illustrates work of this method:
+
+[[/Images/Notes/GetTimedEventsAndNotes.png|Get timed events and notes]]
+
+#### `GetNotesAndRests`
+
+```csharp
+IEnumerable<ILengthedObject> GetNotesAndRests(this IEnumerable<Note> notes,
+                                              RestSeparationPolicy restSeparationPolicy)
+```
+
+The `GetNotesAndRests` is an extension method for `IEnumerable<Note>` placed in `GetNotesAndRestsUtilities` class. This method iterates through the specified collection of `Note` returning instances of `Note` and `Rest` where rests calculated using the specified policy. The policy is specified via `restSeparationPolicy` parameter of `RestSeparationPolicy` type which has the following values:
+
+Value | Description
+----- | -----------
+`NoSeparation` | Rests should be constructed only when there are no notes at all on any channel.
+`SeparateByChannel` | Rests should be constructed individually for each channel ignoring note number.
+`SeparateByNoteNumber` | Rests should be constructed individually for each note number ignoring channel.
+`SeparateByChannelAndNoteNumber` | Rests should be constructed individually for each channel and note number.
+
+The image below illustrates how this policy affects rests building:
+
+[[/Images/Notes/GetNotesAndRests.png|Get notes and rests]]
+
+#### `ResizeNotes`
+
+```csharp
+void ResizeNotes(this IEnumerable<Note> notes,
+                 ITimeSpan length,
+                 TimeSpanType distanceCalculationType,
+                 TempoMap tempoMap)
+```
+
+Resizes group of notes to the specified length treating all notes as single object. The following image shows the process in action:
+
+[[/Images/Notes/ResizeNotes.png|Resize notes]]

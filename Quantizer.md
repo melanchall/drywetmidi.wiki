@@ -26,7 +26,19 @@ void Quantize(IEnumerable<TimedEvent> objects,
               TimedEventsQuantizingSettings settings = null)
 ```
 
-`TimedEventsQuantizingSettings` has `DistanceCalculationType` property of the `TimeSpanType` which defines the type of calculation distance between an object's time and grid's times. For example, if the type is set to `Metric`, the grid's time with minimal count of microseconds between it and an object's time will be selected. But if you use `Musical` type, the grid's time where distance between it and an object's time represent smallest fraction of the whole note's length will be selected. The default value is `Midi` which useless in practice so you should always set this property to get desired result. Possible values are listed in the table below:
+The image below illustrates quantizing of timed events:
+
+[[/Images/Quantizer/QuantizeTimedEvents.png|Quantize timed events]]
+
+The following image shows _groove quantizing_. Grid's times will be distributed according to the provided steps. So distance between first pair of adjacent times will be equal to first step, distance between second pair of adjacent times will be equal to second step and so on. When last step reached, steps will go from the first one.
+
+[[/Images/Quantizer/GrooveQuantizing.png|Groove quantizing]]
+
+Let's see available settings provided by `TimedEventsQuantizingSettings`.
+
+#### `DistanceCalculationType`
+
+Defines the type of distance calculation between an object's time and grid's times. For example, if the type is set to `Metric`, the grid's time with minimal count of microseconds between it and an object's time will be selected. But if you use `Musical` type, the grid's time where distance between it and an object's time represent smallest fraction of the whole note's length will be selected. The default value is `Midi` and you should always set this property to get desired result. Possible values are listed in the table below:
 
 Value | Description
 ----- | -----------
@@ -35,13 +47,11 @@ Value | Description
 `BarBeat` | Calculate distances in terms of number of bars and beats.
 `Midi` | Calculate distances in terms of number of MIDI ticks.
 
-The image below illustrates quantizing of timed events:
+#### `QuantizingLevel`
 
-[[/Images/Quantizer/QuantizeTimedEvents.png|Quantize timed events]]
+The level of quantizing from 0.0 (no quantizing) to 1.0 (full quantizng). This setting specifies how close an object should be moved to nearest grid time. For example, 0.5 will lead to an object will be moved half the distance between its time and the nearest grid time. The following image shows how this setting affects quantizing process:
 
-The following image shows _groove quantizing_. Grid's times will be distributed according to the provided steps. So distance between first pair of adjacent times will be equal to first step, distance between second pair of adjacent times will be equal to second step and so on. When last step reached, steps will go from the first one.
-
-[[/Images/Quantizer/GrooveQuantizing.png|Groove quantizing]]
+[[/Images/Quantizer/QuantizingLevel.png|Using quantizing level]]
 
 ### Quantizing notes and chords
 
@@ -150,16 +160,11 @@ You can derive from any of the quantizer classes provided by DryWetMIDI and over
 
 ```csharp
 TimeProcessingInstruction OnObjectQuantizing(TObject obj,
-                                             long time,
+                                             QuantizedTime quantizedTime,
                                              IGrid grid,
-                                             IReadOnlyCollection<long> gridTimes,
                                              TempoMap tempoMap,
                                              TSettings settings)
 ```
-
-where
-* _time_ is the new time that is going to be set to an object;
-* _gridTimes_ is times of the _grid_ in terms of MIDI ticks.
 
 You should return an instance of the `TimeProcessingInstruction` class that holds an action quantizer should do and the new time. Action is defined by the `TimeProcessingAction` enum. Possible values are:
 
@@ -167,3 +172,27 @@ Value | Description
 ----- | -----------
 `Apply` | Set new time to an object.
 `Skip` | Skip an object and leave its time untouched.
+
+`quantizedTime` parameter holds information about new time for an object that was calculated during quantizing. Let's look at properties the `QuantizedTime` class provides:
+
+[[/Images/Quantizer/QuantizedTime.png|QuantizedTime]]
+
+#### `long GridTime` (A)
+
+Grid time that was selected for an object as the nearest one.
+
+#### `long NewTime` (B)
+
+The new time of an object that was calculated during quantizing.
+
+#### `long DistanceToGridTime` (C)
+
+The distance between an object's current time and the nearest grid time.
+
+#### `ITimeSpan ConvertedDistanceToGridTime`
+
+The distance between an object's current time and the nearest grid time as time span of the type specified by `DistanceCalculationType` of quantizing settings.
+
+#### `ITimeSpan Shift` (D)
+
+The distance an object is going to be moved on toward the new time.

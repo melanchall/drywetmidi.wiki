@@ -34,3 +34,7 @@ Visit pages below to learn how to use the DryWetMIDI.
     * [[Notes and chords splitter|Notes-and-chords-splitter]]
     * [[Quantizer|Quantizer]]
     * [[Randomizer|Randomizer]]
+    * [[Notes merger|Notes-merger]]
+    * [[MIDI file splitter|MIDI-file-splitter]]
+    * [[CSV converter|CSV-converter]]
+* [[Music theory|Music-theory]]
