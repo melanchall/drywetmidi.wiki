@@ -1,22 +1,20 @@
-Visit pages below to learn how to use the DryWetMIDI.
-
-------------------
-
-### Reading
+### Reading a MIDI file
 * [[Reading a MIDI file|Reading-a-MIDI-file]]
 * [[Reading settings|Reading-settings]]
 -----------
-### Writing
+### Writing a MIDI file
 * [[Writing a MIDI file|Writing-a-MIDI-file]]
 * [[Writing settings|Writing-settings]]
 -----------
-### File structure
+### MIDI data structures
 * [[File|MidiFile]]
 * [[Chunks|Chunks]]
 * [[Events|Events]]
     * [[Channel events|Channel-events]]
     * [[Meta events|Meta-events]]
     * [[Sysex events|Sysex-events]]
+    * [[System common events|System-common-events]]
+    * [[System real-time events|System-real-time-events]]
 -----------
 ### Custom data structures
 * [[Custom chunks|Custom-chunks]]
@@ -38,3 +36,10 @@ Visit pages below to learn how to use the DryWetMIDI.
     * [[MIDI file splitter|MIDI-file-splitter]]
     * [[CSV converter|CSV-converter]]
 * [[Music theory|Music-theory]]
+### Sending/receiving MIDI data
+* [[MIDI devices|MIDI-devices]]
+    * [[Input device|Input-device]]
+    * [[Output device|Output-device]]
+    * [[Devices connector|Devices-connector]]
+* [[Playback|Playback]]
+* [[Recording|Recording]]

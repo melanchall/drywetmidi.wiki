@@ -6,10 +6,11 @@ Both classes provide the same set of methods giving you different ways objects c
 * [`SplitByStep`](#splitbystep)
 * [`SplitByPartsNumber`](#splitbypartsnumber)
 * [`SplitByGrid`](#splitbygrid)
+* [`SplitAtDistance`](#splitatdistance)
 
 Each method takes collection of objects and returns objects of the same type that are result of splitting the input ones. These methods are discussed in details below. Also there are useful methods in `NotesSplitterUtilities` and `ChordsSplitterUtilities` classes which allow to split objects inside `TrackChunk` or `MidiFile` without necessity to work with collection of notes or chords directly.
 
-### SplitByStep
+### `SplitByStep`
 
 ```csharp
 IEnumerable<TObject> SplitByStep(IEnumerable<TObject> objects,
@@ -22,7 +23,7 @@ This method splits each object by the specified step starting at the start of an
 
 [[/Images/LengthedObjectsSplitter/SplitByStep.png|Split by step]]
 
-### SplitByPartsNumber
+### `SplitByPartsNumber`
 
 ```csharp
 IEnumerable<TObject> SplitByPartsNumber(IEnumerable<TObject> objects,
@@ -36,7 +37,7 @@ This method splits each object into the specified number of parts of equal lengt
 
 [[/Images/LengthedObjectsSplitter/SplitByPartsNumber.png|Split by parts number]]
 
-### SplitByGrid
+### `SplitByGrid`
 
 ```csharp
 IEnumerable<TObject> SplitByGrid(IEnumerable<TObject> objects,
@@ -53,7 +54,32 @@ The image below illustrates splitting notes and chord by the same grid:
 
 [[/Images/LengthedObjectsSplitter/SplitByGrid.png|Split by grid]]
 
-### Note.Split and Chord.Split
+### `SplitAtDistance`
+
+```csharp
+IEnumerable<TObject> SplitAtDistance(IEnumerable<TObject> objects,
+                                     ITimeSpan distance,
+                                     LengthedObjectTarget from,
+                                     TempoMap tempoMap)
+```
+```csharp
+IEnumerable<TObject> SplitAtDistance(IEnumerable<TObject> objects,
+                                     double ratio,
+                                     TimeSpanType lengthType,
+                                     LengthedObjectTarget from,
+                                     TempoMap tempoMap)
+```
+where `TObject` either `Note` (for `NotesSplitter`) or `Chord` (for `ChordsSplitter`).
+
+This methods splits each object at the specified distance or by the specified ratio from start or end of an object (which is defined by `from` parameter). It is necessary to specify the `lengthType` argument for splitting by ratio to meet your expectations. The image below illustrates splitting notes and chord at the same distance from the start of an object:
+
+[[/Images/LengthedObjectsSplitter/SplitAtDistanceByStepFromStart.png|Split at distance by step from start]]
+
+Next image illustrates splitting notes and chord by the same ratio (`0.25`) from the end of an object:
+
+[[/Images/LengthedObjectsSplitter/SplitAtDistanceByRatioFromEnd.png|Split at distance by ratio from end]]
+
+### `Note.Split` and `Chord.Split`
 
 Note or chord can also be splitted by the specified time into two parts without using `NotesSplitter` and `ChordsSplitter`. `Note` class has the method:
 
@@ -67,4 +93,4 @@ and `Chord` class has the method:
 SplittedLengthedObject<Chord> Split(long time)
 ```
 
-`SplittedLengthedObject<TObject>` holds left and right parts of the object was splitted. If _time_ is less than start time of an object, the left part will be `null`. If _time_ is greater than end time of an object, the right part will be `null`.
+`SplittedLengthedObject<TObject>` holds left and right parts of the object was splitted. If `time` is less than start time of an object, the left part will be `null`. If `time` is greater than end time of an object, the right part will be `null`.

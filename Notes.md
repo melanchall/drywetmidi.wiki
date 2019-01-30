@@ -93,8 +93,14 @@ void ResizeNotes(this IEnumerable<Note> notes,
                  ITimeSpan length,
                  TimeSpanType distanceCalculationType,
                  TempoMap tempoMap)
+void ResizeNotes(this IEnumerable<Note> notes,
+                 double ratio,
+                 TimeSpanType distanceCalculationType,
+                 TempoMap tempoMap)
 ```
 
-Resizes group of notes to the specified length treating all notes as single object. The following image shows the process in action:
+Resizes group of notes to the specified length or by the specified ratio treating all notes as single object. `distanceCalculationType` defines the type (and therefore units) of distances calculations.
+
+The following image shows the process in action:
 
 [[/Images/Notes/ResizeNotes.png|Resize notes]]
