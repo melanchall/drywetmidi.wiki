@@ -33,7 +33,7 @@ private void OnEventReceived(object sender, MidiEventReceivedEventArgs e)
 
 Note that you should always take care about disposing an `InputDevice`, i.e. use it inside `using` block or call `Dispose` manually. Without it all resources taken by the device will live until GC collect them via finalizer of the `InputDevice`. It means that sometimes you will not be able to use different instances of the same device across multiple applications or different pieces of a program.
 
-By default `InputDevice` will fire `MidiTimeCodeReceived` event when all MIDI Time Code components (`MidiTimeCodeEvent` events) are received forming hours:minutes:seconds:frames timestamp. You can turn this behavior off by setting `RaiseMidiTimeCodeReceived` to `false`.
+By default `InputDevice` will fire `MidiTimeCodeReceived` event when all MIDI Time Code components (`MidiTimeCodeEvent` events) are received forming _hours:minutes:seconds:frames_ timestamp. You can turn this behavior off by setting `RaiseMidiTimeCodeReceived` to `false`.
 
 If an invalid channel, system common or system real-time event received, `InvalidShortEventReceived` event will be fired holding the bytes that form the invalid event. If invalid system exclusive event received, `InvalidSysExEventReceived` event will be fired holding sysex data.
 
