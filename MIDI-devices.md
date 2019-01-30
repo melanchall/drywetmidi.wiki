@@ -1,8 +1,8 @@
 DryWetMIDI provides ability to send MIDI data to or receive it from MIDI devices. For that purpose there are following classes:
 
-* [[`InputDevice`|Input-device]]
-* [[`OutputDevice`|Output-device]]
-* [[`DevicesConnector`|Devices-connector]]
+* [[InputDevice|Input-device]]
+* [[OutputDevice|Output-device]]
+* [[DevicesConnector|Devices-connector]]
 
 All these classes implement [`IDisposable`](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable) and you should always dispose them to free devices for using by another applications. You can read more details about MIDI devices API by following links above.
 
