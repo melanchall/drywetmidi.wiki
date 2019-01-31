@@ -12,7 +12,7 @@ To understand what is input and output device in DryWetMIDI take a look at follo
 
 [[/Images/Devices/Devices.png|Devices]]
 
-So, as you can see, although a MIDI port is _MIDI IN_ for hardware device, it will be an output device (`OutputDevice`) in DryWetMIDI because your application will **send MIDI data to** this port. MIDI OUT of hardware device will be an input device (`InputDevice`) in DryWetMIDI because a program will **receive MIDI data from** the port.
+So, as you can see, although a MIDI port is _MIDI IN_ for hardware device, it will be an output device (`OutputDevice`) in DryWetMIDI because your application will **send MIDI data to** this port. _MIDI OUT_ of hardware device will be an input device (`InputDevice`) in DryWetMIDI because a program will **receive MIDI data from** the port.
 
 `InputDevice` and `OutputDevice` are derived from `MidiDevice` class which has following public members:
 
