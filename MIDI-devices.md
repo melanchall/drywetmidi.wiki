@@ -26,7 +26,7 @@ public abstract class MidiDevice : IDisposable
     public string Name { get; }
     public Manufacturer DriverManufacturer { get; }
     public ushort ProductIdentifier { get; }
-    public Version DriverVersion { get; private set; }
+    public Version DriverVersion { get; }
     // ...
 }
 ```
