@@ -25,24 +25,20 @@ Splits MIDI file by notes. Note events will be separated by note number and copi
 ```csharp
 IEnumerable<MidiFile> SplitByGrid(this MidiFile midiFile,
                                   IGrid grid,
-                                  SplittingMidiFileByGridSettings settings = null)
+                                  SliceMidiFileSettings settings = null)
 ```
 
 Splits MIDI file by the specified grid. Each file will preserve original tempo map. The image below shows general case of splitting a MIDI file by grid:
 
 [[/Images/MidiFileSplitter/SplitByGrid.png|Split MIDI file by grid]]
 
-Splitting can be adjusted via `settings` parameter of the `SplittingMidiFileByGridSettings` type. Properties provided by this class are described below.
+Splitting can be adjusted via `settings` parameter of the `SliceMidiFileSettings` type. Properties provided by this class are described below.
 
 #### `bool SplitNotes`
 
 Indicates whether notes should be splitted in points of grid intersection or not. The default value is `true`. If `false` used, notes treated as just Note On / Note Off events rather than note objects. Splitting notes produces new Note On / Note Off events at points of grid intersecting notes if the proeprty set to `true`. The following image shows splitting by grid if `SplitNotes` set to `false`:
 
 [[/Images/MidiFileSplitter/SplitByGridDontSplitNotes.png|Split MIDI file by grid without splitting notes]]
-
-#### `bool RemoveEmptyFiles`
-
-Indicates whether empty files produced during splitting should be removed from result or not. The default value is `true`.
 
 #### `bool PreserveTimes`
 
@@ -53,3 +49,39 @@ Indicates whether original times of events should be saved or not. The default v
 #### `bool PreserveTrackChunks`
 
 Indicates whether track chunks in new files should correspond to those in the input file or not, so empty track chunks can be presented in new files or not. The default value is `false` meaning track chunks without events will be removed from the result.
+
+### `SkipPart`
+
+```csharp
+MidiFile SkipPart(this MidiFile midiFile,
+                  ITimeSpan partLength,
+                  SliceMidiFileSettings settings = null)
+```
+
+Skips part of the specified length of MIDI file and returns remaining part as an instance of `MidiFile`. The image below shows general case of skipping a part of a MIDI file:
+
+[[/Images/MidiFileSplitter/SkipPart.png|Skip part of a MIDI file]]
+
+Splitting can be adjusted via `settings` parameter of the `SliceMidiFileSettings` type. Properties provided by this class are described at [SplitByGrid](#splitbygrid).
+
+### `TakePart`
+
+```csharp
+MidiFile TakePart(this MidiFile midiFile,
+                  ITimeSpan partLength,
+                  SliceMidiFileSettings settings = null)
+```
+```csharp
+MidiFile TakePart(this MidiFile midiFile,
+                  ITimeSpan partStart,
+                  ITimeSpan partLength,
+                  SliceMidiFileSettings settings = null)
+```
+
+Takes part of the specified length of a MIDI file (starting at the start or at the specified time within the file) and returns it as an instance of `MidiFile`. The image below shows both cases of taking a part of a MIDI file:
+
+[[/Images/MidiFileSplitter/TakePartAtStart.png|Take part of a MIDI file at the start of the file]]
+
+[[/Images/MidiFileSplitter/TakePartAtMiddle.png|Take part of a MIDI file at the middle of the file]]
+
+Splitting can be adjusted via `settings` parameter of the `SliceMidiFileSettings` type. Properties provided by this class are described at [SplitByGrid](#splitbygrid).

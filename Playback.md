@@ -39,7 +39,7 @@ There are two approaches of playing MIDI data: blocking and non-blocking.
 
 If you call `Play` method of the `Playback`, the calling thread will be blocked until entire collection of MIDI events will be sent to MIDI device. Note that execution of this method will be infinite if the `Loop` property set to `true`. See [playback properties](#playback-properties) below to learn more.
 
-There are also extension methods `Play` for `TrackChunk`, `IEnumerable<TrackChunk>`, `MidiFile` and `Pattern` classes which simplify playing MIDI file entities and musical composition created with [[patterns|Pattern]]:
+There are also extension methods `Play` for `TrackChunk`, `IEnumerable<TrackChunk>`, `MidiFile` and `Pattern` classes which simplify playing MIDI file entities and musical compositions created with [[patterns|Pattern]]:
 
 ```csharp
 using (var outputDevice = OutputDevice.GetByName("Output MIDI device"))
@@ -82,33 +82,93 @@ Gets or sets a value indicating whether playing should automatically start from 
 
 Gets or sets the speed of events playing. `1.0` means normal speed which is the default. For example, to play MIDI data twice slower this property should be set to `0.5`. Pass `10.0` to play MIDI events ten times faster.
 
-#### `NoteStopPolicy`
+#### `InterruptNotesOnStop`
 
-Gets or sets a value determining how currently playing notes should react on playback stopped (via `Stop` method). The default value is `NoteStopPolicy.Hold`. Possible values are listed in the table below:
+Gets or sets a value indicating whether currently playing notes must be stopped when `Stop` method called on playback.
 
-Value | Description
------ | -----------
-`Hold` | Do nothing and let notes playing.
-`Interrupt` | Interrupt notes by sending corresponding _Note Off_ events.
-`Split` | Split notes at the moment of playback stopped. Notes will be interrupted by sending corresponding _Note Off_ events, but when playback will be resumed, they will be played from point of split via sending _Note On_ events.
+#### `TrackNotes`
+
+Gets or sets a value indicating whether notes must be tracked or not. If `false`, notes will be treated as just Note On/Note Off events. If `true`, notes will be treated as lengthed objects.
+
+If playback stopped in middle of a note, then _Note Off_ event will be sent on stop, and _Note On_ – on playback start. If one of [time management](#time-management) methods is called:
+
+* and old playback's position was on a note, then _Note Off_ will be send for that note;
+* and new playback's position is on a note, then _Note On_ will be send for that note.
 
 #### `IsRunning`
 
 Gets a value indicating whether playing is currently running or not.
 
+#### `Snapping`
+
+Provides a way to manage snap points for playback. See [Snapping](#snapping) section below to learn more.
+
+### Snapping
+
+`Snapping` property of the `Playback` gives an instance of the `PlaybackSnapping` class which manages snap points for playback. Snap points are markers at speicified times which can be used to move to (see [Time management](#time-management) section below).
+
+`PlaybackSnapping` provides following members:
+
+* `IEnumerable<SnapPoint> SnapPoints`  
+  Returns all snap points currently set for playback (including disabled ones).
+* `SnapPoint<TData> AddSnapPoint<TData>(ITimeSpan time, TData data)`  
+  Add a snap point with the specified data at given time. The data will be available through `Data` property of the snap point returned by the method.
+* `SnapPoint<Guid> AddSnapPoint(ITimeSpan time)`  
+  Add a snap point at the specified time without user data. `Data` will hold unique `Guid` value.
+* `RemoveSnapPoint<TData>(SnapPoint<TData> snapPoint)`  
+  Remove a snap point.
+* `RemoveSnapPointsByData<TData>(Predicate<TData> predicate)`  
+  Remove all snap points that match the conditions defined by the specified predicate.
+* `SnapPointsGroup SnapToGrid(IGrid grid)`  
+  Add snap points at times defined by the specified grid. Implementations of `IGrid` are `SteppedGrid` (grid where times are defined by collection of repeating steps) and `ArbitraryGrid` (grid where times are specified explicitly). An instance of `SnapPointsGroup` will be returned which can be used to manage all the snap points added by the method.
+* `SnapPointsGroup SnapToNotesStarts()`  
+  Adds snap points at start times of notes. Returned group can be used to manage added snap points.
+* `SnapPointsGroup SnapToNotesEnds()`  
+  Adds snap points at end times of notes. Returned group can be used to manage added snap points.
+
+#### `SnapPoint`
+
+`SnapPoint<>` returned by the methods above is inherited from `SnapPoint` and just adds `Data` property that holds user data attached to a snap point. `SnapPoint` has following members:
+
+##### `IsEnabled`
+
+Gets or sets a value indicating whether a snap point is enabled or not. Can be used to turn a snap point on or off. If a snap point is disabled, it won't participate in [time management](#time-management) operations.
+
+##### `Time`
+
+Gets the time of a snap point as an instance of `TimeSpan`.
+
+##### `SnapPointsGroup`
+
+Gets the group a snap point belongs to as an instance of `SnapPointsGroup`. It will be `null` for snap points added by `AddSnapPoint` method.
+
+#### `SnapPointsGroup`
+
+`SnapPointsGroup` has `IsEnabled` property that is similar to that the `SnapPoint` has. If a snap points group is disabled, its snap points won't participate in [time management](#time-management) operations.
+
 ### Time management
 
 You have several options to manipulate by the current time of playback:
 
-* `GetCurrentTime`  
+* `GetCurrentTime()`  
   Returns the current time of a playback in the specified format.
-* `MoveToStart`  
+* `MoveToStart()`  
   Sets playback position to the beginning of the MIDI data.
-* `MoveToTime`  
+* `MoveToTime()`  
   Sets playback position to the specified time from the beginning of the MIDI data. If new position is greater than playback duration, position will be set to the end of the playback.
-* `MoveForward`  
+* `MoveForward()`  
   Shifts playback position forward by the specified step. If new position is greater than playback duration, position will be set to the end of the playback.
-* `MoveBack`  
+* `MoveBack()`  
   Shifts playback position back by the specified step. If step is greater than the elapsed time of playback, position will be set to the start of the playback.
+* `MoveToSnapPoint(SnapPoint snapPoint)`  
+  Sets playback position to the time of the specified snap point. If `snapPoint` is disabled, nothing will happen.
+* `MoveToPreviousSnapPoint(SnapPointsGroup snapPointsGroup)`  
+  Sets playback position to the time of the previous snap point (relative to the current time of playback) that belongs to `snapPointsGroup`.
+* `MoveToPreviousSnapPoint()`  
+  Sets playback position to the time of the previous snap point (relative to the current time of playback).
+* `MoveToNextSnapPoint(SnapPointsGroup snapPointsGroup)`  
+  Sets playback position to the time of the next snap point (relative to the current time of playback) that belongs to the specified `SnapPointsGroup`.
+* `MoveToNextSnapPoint()`  
+  Sets playback position to the time of the next snap point (relative to the current time of playback).
 
 You don't need to call `Stop` method if you want to call any method that changes the current playback position.
