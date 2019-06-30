@@ -1,3 +1,5 @@
+**Please note that Devices API is Windows only at now.**
+
 DryWetMIDI provides ability to send MIDI data to or receive it from MIDI devices. For that purpose there are following classes:
 
 * [[InputDevice|Input-device]]
