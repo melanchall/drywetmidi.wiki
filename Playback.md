@@ -90,7 +90,7 @@ Gets or sets a value indicating whether currently playing notes must be stopped 
 
 Gets or sets a value indicating whether notes must be tracked or not. If `false`, notes will be treated as just Note On/Note Off events. If `true`, notes will be treated as lengthed objects.
 
-If playback stopped in middle of a note, then _Note Off_ event will be sent on stop, and _Note On_ – on playback start. If one of [time management](#time-management) methods is called:
+If playback stopped in middle of a note, then _Note Off_ event will be sent on stop, and _Note On_ â€“ on playback start. If one of [time management](#time-management) methods is called:
 
 * and old playback's position was on a note, then _Note Off_ will be send for that note;
 * and new playback's position is on a note, then _Note On_ will be send for that note.
@@ -102,6 +102,32 @@ Gets a value indicating whether playing is currently running or not.
 #### `Snapping`
 
 Provides a way to manage snap points for playback. See [Snapping](#snapping) section below to learn more.
+
+### Playback events
+
+#### `Started`
+
+Occurs when playback started via `Start` or `Play` methods.
+
+#### `Stopped`
+
+Occurs when playback stopped via `Stop` method.
+
+#### `Finished`
+
+Occurs when playback finished, i.e. last event has been played and no need to restart playback due to value of the `Loop` property.
+
+#### `NotesPlaybackStarted`
+
+Occurs when notes started to play. It will raised if playback's cursor gets in to notes (due to normal playing or [time management](#time-management) operations).
+
+Related notes can be obtained via instance of the `NotesEventArgs` passed to event handler.
+
+#### `NotesPlaybackFinished`
+
+Occurs when notes finished to play. It will raised if playback's cursor gets out from notes (due to normal playing or [time management](#time-management) operations).
+
+Related notes can be obtained via instance of the `NotesEventArgs` passed to event handler.
 
 ### Snapping
 
