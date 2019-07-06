@@ -1,3 +1,5 @@
+**Please note that Devices API is Windows only at now.**
+
 `Playback` class allows to play MIDI events via an `OutputDevice` (see [[Output device|Output-device]] article). In other words it sends MIDI data to output MIDI device taking events delta-times into account. To get an instance of the `Playback` you must use its constructor passing collection of MIDI events, tempo map and output device:
 
 ```csharp
