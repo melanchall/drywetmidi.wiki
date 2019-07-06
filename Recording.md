@@ -1,3 +1,5 @@
+**Please note that Devices API is Windows only at now.**
+
 To capture MIDI data from an input MIDI device (see [[Input device|Input-device]] article) you can use `Recording` class which will collect incoming MIDI events. To start recording you need create an instance of the `Recording` passing tempo map and input device to its constructor:
 
 ```csharp
