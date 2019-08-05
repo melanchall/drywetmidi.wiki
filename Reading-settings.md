@@ -145,3 +145,13 @@ Read the [[Custom meta events|Custom-meta-events]] page to learn more about cust
 Gets or sets an encoding that will be used to read the text of a text-based meta event like _Sequence/Track Name_ or _Lyric_. The default is [`Encoding.ASCII`](https://msdn.microsoft.com/library/system.text.encoding.ascii(v=vs.110).aspx).
 
 The type of this property is [`Encoding`](https://msdn.microsoft.com/library/system.text.encoding(v=vs.110).aspx).
+
+### DecodeTextCallback
+
+Gets or sets a callback used to decode a string from the specified bytes during reading a text-based meta event. The default is `null`.
+
+The type of this property is `DecodeTextCallback` defined as:
+
+```csharp
+delegate string DecodeTextCallback(byte[] bytes, ReadingSettings settings)
+```
