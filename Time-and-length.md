@@ -157,3 +157,128 @@ To stretch or shrink a time span use `Multiply` or `Divide` methods:
 ITimeSpan stretchedTimeSpan = new MetricTimeSpan(0, 0, 10).Multiply(2.5);
 ITimeSpan shrinkedTimeSpan = new BarBeatTimeSpan(0, 2).Divide(2);
 ```
+
+## Utilities
+
+There are some useful methods in the `TimeSpanUtilities` class.
+
+To get a time span representing a maximum value for the specified time span type use `GetMaxTimeSpan` method:
+
+```csharp
+ITimeSpan GetMaxTimeSpan(TimeSpanType timeSpanType)
+```
+
+To get zero time span use `GetZeroTimeSpan` method:
+
+```csharp
+ITimeSpan GetZeroTimeSpan(TimeSpanType timeSpanType)
+
+TTimeSpan GetZeroTimeSpan<TTimeSpan>()
+```
+
+There are `Parse` and `TryParse` methods that allows to parse a string to appropriate time span:
+
+```csharp
+bool TryParse(string input, out ITimeSpan timeSpan)
+
+bool TryParse(string input, TimeSpanType timeSpanType, out ITimeSpan timeSpan)
+
+ITimeSpan Parse(string input)
+```
+
+Formats of time span strings are described below.
+
+#### `MidiTimeSpan`
+
+```
+Value
+```
+
+Examples:
+* `0` – zero time span
+* `100` – 100 ticks
+* `123456` – 123456 ticks
+
+where _Value_ is a nonnegative integer number.
+
+#### `MetricTimeSpan`
+
+```
+Hours : Minutes : Seconds : Milliseconds
+HoursGroup : Minutes : Seconds
+Minutes : Seconds
+
+Hours h Minutes m Seconds s Milliseconds ms
+Hours h Minutes m Seconds s
+Hours h Minutes m Milliseconds ms
+Hours h Seconds s Milliseconds ms
+Minutes m Seconds s Milliseconds ms
+Hours h Minutes m
+Hours h Seconds s
+Hours h Milliseconds ms
+Minutes m Seconds s
+Hours h Milliseconds ms
+Seconds s Milliseconds ms
+Hours h
+Minutes m
+Seconds s
+Milliseconds ms
+```
+
+where _Hours_, _Minutes_, _Seconds_ and _Milliseconds_ are nonnegative integer numbers.
+
+Examples:
+* `0:0:0:0` – zero time span
+* `0:0:0:156` – 156 milliseconds
+* `2:0:156` – 2 hours and 156 seconds
+* `1:156` – 1 minute and 156 seconds
+* `1h2m3s4ms` – 1 hour 2 minutes 3 seconds 4 milliseconds
+* `1h 2m3s` – 1 hour 2 minutes 3 seconds
+* `1h2M 4ms` – 1 hour 2 minutes 4 milliseconds
+* `1 h3s4ms` – 1 hour 3 seconds 4 milliseconds
+* `2M3 S 4 MS` – 2 minutes 3 seconds 4 milliseconds
+* `1h2m` – 1 hour 2 minutes
+* `1h 3s` – 1 hour 3 seconds
+* `1h4MS` – 1 hour 4 milliseconds
+* `2M3s` – 2 minutes 3 seconds
+* `2 m 4 Ms` – 2 minutes 4 milliseconds
+* `3 s 4 mS` – 2 seconds 4 milliseconds
+
+#### `BarBeatTimeSpan`
+
+```
+Bars . Beats . Ticks
+```
+
+where _Bars_, _Beats_ and _Ticks_ are nonnegative integer numbers.
+
+Examples:
+* `0.0.0` – zero time span
+* `1.0.0` – 1 bar
+* `0.10.5` – 10 beats and 5 ticks
+* `100.20.0` – 100 bars and 20 ticks
+
+#### `MusicalTimeSpan`
+
+```
+Fraction Tuplet Dots
+```
+
+where _Fraction_ defines note length which is one of the following terms:
+* `Numerator/Denominator` where _Numerator_ and _Denominator_ are nonnegative integer numbers; `Numerator` can be omitted assuming it's `1`;
+* `w`, `h`, `q`, `e` or `s` which mean whole, half, quarter, eighth or sixteenth note length respectively;  
+where `Tuplet` represents tuplet definition which is one of the following terms:
+* `[NotesCount : SpaceSize]` where _NotesCount_ is positive integer count of notes with length defined by _Fraction_ part; _SpaceSize_ is count of notes of normal length;
+* `t` or `d` which mean triplet and duplet respectively;  
+where `Dots` is any number of dots.
+
+`Tuplet` and `Dots` can be omitted.
+
+Examples:
+* `0/1` – zero time span
+* `q` – quarter note length
+* `1/4.` – dotted quarter note length
+* `/8..` – double dotted eighth note length
+* `wt.` – dotted whole triplet note length
+* `w[3:10]` – length of 3 whole notes in space of 10 notes of normal length
+* `s[3:10]...` – length of 3 sixteenth triple dotted notes in space of 10 notes of normal length
