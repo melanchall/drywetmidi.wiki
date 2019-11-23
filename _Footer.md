@@ -1,0 +1,1 @@
+Wiki is not a full API reference. Please visit [API Reference](https://melanchall.github.io/drywetmidi) for complete documentation.
