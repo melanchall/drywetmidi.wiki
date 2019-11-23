@@ -25,7 +25,7 @@ Small example that shows sending MIDI data:
 ```csharp
 using System;
 using Melanchall.DryWetMidi.Devices;
-using Melanchall.DryWetMidi.Smf;
+using Melanchall.DryWetMidi.Core;
 
 // ...
 

@@ -26,7 +26,7 @@ But to send MIDI data we need an `OutputDevice`. So below is complete example of
 ```csharp
 using System;
 using Melanchall.DryWetMidi.Devices;
-using Melanchall.DryWetMidi.Smf;
+using Melanchall.DryWetMidi.Core;
 
 // ...
 

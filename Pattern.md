@@ -1,6 +1,8 @@
 DryWetMIDI provides a way to create a MIDI file in more "musical" manner. The key class here is the `PatternBuilder` which allows to build a musical composition. `PatternBuilder` provides a fluent interface to program the music. For example, you can insert a note like this:
 
 ```csharp
+using Melanchall.DryWetMidi.Composing;
+
 var patternBuilder = new PatternBuilder()
 
     // Insert the A4 note with length of 5/17 and velocity of 68
@@ -47,7 +49,7 @@ Also you can set default octave:
 
 ```csharp
 var patternBuilder = new PatternBuilder()
-    .SetOctave(4)
+    .SetOctave(Octave.Get(4))
      
     // All the following notes will be of 5th octave
     .Note(NoteName.CSharp)
@@ -87,7 +89,7 @@ var patternBuilder = new PatternBuilder()
     .Note(NoteName.G)
 
     // Jump to time of 2 bars
-    .MoveToTime(new BarBeatTimeSpan(2, 0))
+    .MoveToTime(new BarBeatTicksTimeSpan(2, 0))
 
     // Step back by quarter note length
     .StepBack(MusicalTimeSpan.Quarter)
@@ -101,20 +103,20 @@ var patternBuilder = new PatternBuilder()
     StepBack();
 ```
 
-Of course you can specify an instrument that should be used to play notes. There is method `SetProgram` for that:
+Of course you can specify an instrument that should be used to play notes. There is method `ProgramChange` for that:
 
 ```csharp
 var patternBuilder = new PatternBuilder()
 
     // You can set program with just a program number...
-    .SetProgram((SevenBitNumber)100)
+    .ProgramChange((SevenBitNumber)100)
     .Note(NoteName.A)
 
     // ... or via General MIDI constant...
-    .SetProgram(GeneralMidiProgram.Accordion)
+    .ProgramChange(GeneralMidiProgram.Accordion)
 
     // ... or via General MIDI Level 2 constant
-    .SetProgram(GeneralMidi2Program.AcousticGrandPianoWide);
+    .ProgramChange(GeneralMidi2Program.AcousticGrandPianoWide);
 ```
 
 If you call `StepForward` or `StepBack` without an argument the default step size will be used. It is quarter note length by default but it can be changed:

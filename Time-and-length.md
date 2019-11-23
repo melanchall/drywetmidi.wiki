@@ -1,7 +1,8 @@
 All times and lengths in a MIDI file are presented as some long values in units defined by the time division of a file. In practice it is much more convenient to operate by "human understandable" representations like seconds or bars/beats. In fact there is no difference between time and length since time within a MIDI file is just a length that always starts at zero. The _time span_ term will be used to describe both time and length. DryWetMIDI provides the following classes to represent time span:
 
 * **MetricTimeSpan** for time span in terms of microseconds;
-* **BarBeatTimeSpan** for time span in terms of number of bars, beats and ticks;
+* **BarBeatTicksTimeSpan** for time span in terms of number of bars, beats and ticks;
+* **BarBeatFractionTimeSpan** for time span in terms of number of bars and fractional beats (for example, 0.5 beats);
 * **MusicalTimeSpan** for time span in terms of a fraction of the whole note length;
 * **MidiTimeSpan** exists for unification purposes and simply holds long value in units defined by the time division of a file.
 
@@ -43,7 +44,7 @@ MusicalTimeSpan musicalTimeFromMetric = TimeConverter.ConvertTo<MusicalTimeSpan>
 
 // Convert metric time to bar/beat time
 
-BarBeatTimeSpan barBeatTimeFromMetric = TimeConverter.ConvertTo<BarBeatTimeSpan>(metricTime, tempoMap);
+BarBeatTicksTimeSpan barBeatTicksTimeFromMetric = TimeConverter.ConvertTo<BarBeatTicksTimeSpan>(metricTime, tempoMap);
 
 // Convert musical time back to ticks
 
@@ -83,7 +84,7 @@ Or you can find all notes of a MIDI file that start at time of 10 bars and 4 bea
 ```csharp
 TempoMap tempoMap = midiFile.GetTempoMap();
 IEnumerable<Note> notes = midiFile.GetNotes()
-                                  .AtTime(new BarBeatTimeSpan(10, 4), tempoMap);
+                                  .AtTime(new BarBeatTicksTimeSpan(10, 4), tempoMap);
 ```
 
 Also there is the `LengthedObjectUtilities` class. This class contains extension methods for types that implement the `ILengthedObject` interface – `Note` and `Chord`. For example, you can get length of a note as a fraction of the whole note with `LengthAs` method:
@@ -116,7 +117,8 @@ Value | Description
 ----- | -----------
 `Metric` | Result will be of the `MetricTimeSpan` type.
 `Musical` | Result will be of the `MusicalTimeSpan` type.
-`BarBeat` | Result will be of the `BarBeatTimeSpan` type.
+`BarBeatTicks` | Result will be of the `BarBeatTicksTimeSpan` type.
+`BarBeatFraction` | Result will be of the `BarBeatFractionTimeSpan` type.
 `Midi` | Result will be of the `MidiTimeSpan` type.
 
 `ITimeSpan` interface has several methods to perform arithmetic operations on time spans. For example, to add metric length to metric time you can write:
@@ -155,7 +157,7 @@ To stretch or shrink a time span use `Multiply` or `Divide` methods:
 
 ```csharp
 ITimeSpan stretchedTimeSpan = new MetricTimeSpan(0, 0, 10).Multiply(2.5);
-ITimeSpan shrinkedTimeSpan = new BarBeatTimeSpan(0, 2).Divide(2);
+ITimeSpan shrinkedTimeSpan = new BarBeatTicksTimeSpan(0, 2).Divide(2);
 ```
 
 ## Utilities
@@ -244,10 +246,10 @@ Examples:
 * `2 m 4 Ms` – 2 minutes 4 milliseconds
 * `3 s 4 mS` – 2 seconds 4 milliseconds
 
-#### `BarBeatTimeSpan`
+#### `BarBeatTicksTimeSpan`
 
 ```
-Bars . Beats . Ticks
+Bars.Beats.Ticks
 ```
 
 where _Bars_, _Beats_ and _Ticks_ are nonnegative integer numbers.
@@ -257,6 +259,20 @@ Examples:
 * `1.0.0` – 1 bar
 * `0.10.5` – 10 beats and 5 ticks
 * `100.20.0` – 100 bars and 20 ticks
+
+#### `BarBeatFractionTimeSpan`
+
+```
+Bars.BeatsIntegerPart.BeatsFractionalPart
+```
+
+where _Bars_, _BeatsIntegerPart_, _BeatsFractionalPart_ are nonnegative integer numbers.
+
+Examples:
+* `0.0.0` – zero time span
+* `1.0.0` – 1 bar
+* `0.10.5` – 10.5 beats
+* `100.20.2` – 100 bars and 20.2 beats
 
 #### `MusicalTimeSpan`
 

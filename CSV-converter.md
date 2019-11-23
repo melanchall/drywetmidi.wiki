@@ -28,7 +28,8 @@ Value | Description
 ----- | -----------
 `Metric` | Time as hours, minutes, seconds.
 `Musical` | Time as fraction of the whole note's length.
-`BarBeat` | Time as number of bars and beats.
+`BarBeatTicks` | Time as number of bars, beats and ticks.
+`BarBeatFraction` | Time as number of bars and fractional beats.
 `Midi` | Time as number of MIDI ticks.
 
 #### `CsvDelimiter`

@@ -4,7 +4,7 @@ To capture MIDI data from an input MIDI device (see [[Input device|Input-device]
 
 ```csharp
 using Melanchall.DryWetMidi.Devices;
-using Melanchall.DryWetMidi.Smf.Interaction;
+using Melanchall.DryWetMidi.Interaction;
 
 // ...
 

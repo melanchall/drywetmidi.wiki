@@ -18,7 +18,7 @@ var note4Parsed = Note.TryParse("c#2", out var note4);
 
 Some manipulations with notes are described in [Interval](#interval) section.
 
-There is also `Note` class inside `Melanchall.DryWetMidi.Smf.Interaction` namespace so pay attention what `Note` class you are using.
+There is also `Note` class inside `Melanchall.DryWetMidi.Interaction` namespace so pay attention what `Note` class you are using.
 
 ### Octave
 

@@ -44,7 +44,8 @@ Value | Description
 ----- | -----------
 `Metric` | Calculate distances in terms of number of microseconds.
 `Musical` | Calculate distances in terms of fraction of the whole note's length.
-`BarBeat` | Calculate distances in terms of number of bars and beats.
+`BarBeatTicks` | Calculate distances in terms of number of bars, beats and ticks.
+`BarBeatFraction` | Calculate distances in terms of number of bars and fractional beats.
 `Midi` | Calculate distances in terms of number of MIDI ticks.
 
 #### `QuantizingLevel`
@@ -113,7 +114,8 @@ Value | Description
 ----- | -----------
 `Metric` | Keep length as number of microseconds.
 `Musical` | Keep length as fraction of the whole note's length.
-`BarBeat` | Keep length as number of bars and beats.
+`BarBeatTicks` | Keep length as number of bars, beats and ticks.
+`BarBeatFraction` | Keep length as number of bars and fractional beats.
 `Midi` | Keep length as number of MIDI ticks.
 
 #### `QuantizingBeyondZeroPolicy`
