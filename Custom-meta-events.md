@@ -13,7 +13,7 @@ Also the class must have parameterless constructor.
 public sealed class ImageEvent : MetaEvent
 {
     public ImageEvent()
-        : base(MidiEventType.CustomMeta)
+        : base()
     {
     }
 
