@@ -36,6 +36,7 @@
     * [[MIDI file splitter|MIDI-file-splitter]]
     * [[CSV converter|CSV-converter]]
 * [[Music theory|Music-theory]]
+-----------
 ### Sending/receiving MIDI data
 * [[MIDI devices|MIDI-devices]]
     * [[Input device|Input-device]]

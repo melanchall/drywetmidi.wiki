@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 DryWetMIDI provides tools to perform quantizing of timed events, notes and chords by the specified grid. The classes aimed to solve this task are:
 
 * `TimedEventsQuantizer`

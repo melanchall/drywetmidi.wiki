@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 MIDI data is stored in a MIDI file as *events*. Events are placed inside track chunks and can be of three types:
 * [[Channel (voice) events|Channel-events]]  
   _MIDI voice messages are those messages that are specific to a MIDI channel and directly affect the sound produced by MIDI devices._

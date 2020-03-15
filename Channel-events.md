@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 Channel events represent instructions for playing devices of how to generate sound. MIDI file can contain following channel events:
 
 * [Channel Aftertouch](#channel-aftertouch)

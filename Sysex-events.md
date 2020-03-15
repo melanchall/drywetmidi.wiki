@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 System exclusive (sysex) event is used to specify a MIDI system exclusive message, either as one unit or in packets, or as an "escape" to specify any arbitrary bytes to be transmitted. MIDI file can contain following sysex events:
 
 * [Normal](#normal)

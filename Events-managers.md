@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 DryWetMIDI provides set of classes that help manage MIDI objects:
 
 * [[TimedEventsManager|Events-absolute-time]] to manage MIDI events by absolute time;

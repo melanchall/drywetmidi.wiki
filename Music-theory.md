@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 DryWetMIDI has some classes that represent music theory subjects. These classes are placed in `Melanchall.DryWetMidi.MusicTheory` namespace and actively used by `PatternBuilder` class (read [[Pattern|Pattern]] article to learn more). Let's look at them.
 
 ### Note

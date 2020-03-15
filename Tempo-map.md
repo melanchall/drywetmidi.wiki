@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 Tempo map is a set of changes of time signature and tempo. You need to have a tempo map to use custom time and length objects. Instead of messing with Time Signature and Set Tempo events DryWetMIDI provides `TempoMapManager` which helps to manage tempo map of a MIDI file.
 
 ```csharp

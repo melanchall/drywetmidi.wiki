@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 To randomize time of timed events, notes and chords DryWetMIDI provides following classes:
 
 * `TimedEventsRandomizer`

@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 ### Reading a MIDI file
 * [[Reading a MIDI file|Reading-a-MIDI-file]]
 * [[Reading settings|Reading-settings]]
@@ -36,6 +40,7 @@
     * [[MIDI file splitter|MIDI-file-splitter]]
     * [[CSV converter|CSV-converter]]
 * [[Music theory|Music-theory]]
+-----------
 ### Sending/receiving MIDI data
 * [[MIDI devices|MIDI-devices]]
     * [[Input device|Input-device]]

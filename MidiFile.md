@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 `MidiFile` class represents a MIDI file. You can get an instance of it with `Read` static method to manage content of an existing file or by calling one of `MidiFile`'s constructors to create a MIDI file from scratch.
 
 ## Constructors

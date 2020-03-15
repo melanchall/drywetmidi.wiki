@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 MIDI files are made up of *chunks*. Each chunk has a 4-character type and a 32-bit length, which is the number of bytes in the chunk. With DryWetMIDI you manage chunks via `ChunksCollection` returned by the `Chunks` property of the `MidiFile`.
 
 There are two standard types of MIDI chunks: *header chunk* and *track chunk*. The first one will not be presented in the `ChunksCollection`. Its data is used by the reading engine to set some properties of the `MidiFile` such as `TimeDivision` and `OriginalFormat`. You cannot add header chunks in the chunks collection of the file, the appropriate one will be written by writing engine automatically on `MidiFile.Write`.

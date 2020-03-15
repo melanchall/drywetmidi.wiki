@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 To write MIDI data to a file you have to use `Write` method of the `MidiFile` class
 
 ```csharp

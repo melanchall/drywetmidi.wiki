@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 To effectively manage note events DryWetMIDI provides the `NotesManager` class to help with this. Instead of messing with Note On/Off events this manager allows to operate by `Note` objects.
 
 ```csharp

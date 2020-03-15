@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 You can adjust process of reading a MIDI file with help of the `ReadingSettings` class. Create an instance of it, set some properties and pass the instance to the `Read` method of the `MidiFile`. Members of the `ReadingSettings` are described below.
 
 ### UnexpectedTrackChunksCountPolicy

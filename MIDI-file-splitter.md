@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 You can split MIDI file in different ways using extension methods from the `MidiFileSplitter` class. Available methods of splitting are described below.
 
 ### `SplitByChannel`

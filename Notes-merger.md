@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 To merge nearby notes into one DryWetMIDI provides `NotesMerger` class which contains the method:
 
 ```csharp

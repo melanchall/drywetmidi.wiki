@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 In DryWetMIDI an output MIDI device is represented by `OutputDevice` class. It allows to send events to a MIDI device. To understand what an output MIDI device is in DryWetMIDI, please read [[MIDI devices|MIDI-devices]] article.
 
 To get an instance of `OutputDevice` you can use either `GetByName` or `GetById` static methods. ID of a MIDI device is a number from 0 to devices count minus one. To retrieve count of output MIDI devices presented in the system there is the `GetDevicesCount` method. You can get all output MIDI devices with `GetAll` method:

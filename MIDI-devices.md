@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 **Please note that Devices API is Windows only at now.**
 
 DryWetMIDI provides ability to send MIDI data to or receive it from MIDI devices. For that purpose there are following classes:

@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 With DryWetMIDI notes or chords can be easily splitted using following classes:
 * `NotesSplitter`
 * `ChordsSplitter`

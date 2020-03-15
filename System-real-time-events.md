@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 System realtime events are those that are not specific to a MIDI channel but prompt all devices on the MIDI system to respond and to do so in real time:
 
 * [Active Sensing](#active-sensing)

@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 DryWetMIDI provides some useful tools to solve complex tasks:
 
 * [[Notes/chords splitter|Notes-and-chords-splitter]] to split notes or chords using the specified strategy (for example, split by grid or split into fixed number of parts).

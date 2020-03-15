@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 To connect one MIDI device to another there is `DevicesConnector` class. To understand what input and output MIDI device is in DryWetMIDI, please read [[MIDI devices|MIDI-devices]] article.
 
 Device connector connects an `InputDevice` with `OutputDevice`. To get an instance of `DevicesConnector` class you can use either its constructor or `Connect` extension method on `InputDevice`. You must call `Connect` method of the `DevicesConnector` to make MIDI data actually go from `InputDevice` to `OutputDevice`.

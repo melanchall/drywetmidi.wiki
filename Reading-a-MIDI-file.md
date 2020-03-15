@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 To read a MIDI file you have to use `Read` static method of the `MidiFile` class
 
 ```csharp

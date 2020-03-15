@@ -1,3 +1,7 @@
+**This Wiki won't be updated anymore and will be disabled soon. All documentation including Wiki is placed on https://melanchall.github.io/drywetmidi.**
+
+-----
+
 `MidiEvent` has the `DeltaTime` property which provides offset from previous event in units defined by the time division of a MIDI file. But in practice it is more useful to operate by absolute times rather than relative ones. DryWetMIDI provides a way for this:
 
 ```csharp
